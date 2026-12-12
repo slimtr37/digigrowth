@@ -1,0 +1,73 @@
+/* Home page sections below the hero. Uses the brand tokens in style.css and v2.css.
+   Logical properties throughout, so the Arabic page can reuse this file. */
+.hm{--r:28px;--gap:20px;padding:clamp(80px,10vw,144px) var(--gut)}
+.hm *{box-sizing:border-box}.hm h2,.hm h3,.hm p{margin:0}
+.hm h2{font-size:clamp(2rem,4.5vw,3.75rem);line-height:1.08;max-width:17em;text-wrap:balance}
+.hm h3{font-size:clamp(1.375rem,2.1vw,1.75rem);line-height:1.2;text-wrap:balance}
+.hm p{line-height:1.6;max-width:60ch;text-wrap:pretty}
+.hm .hm-lead{font-size:clamp(1.0625rem,1.5vw,1.25rem);color:var(--soft);line-height:1.55}
+.hm .hm-head{display:grid;gap:20px;margin-bottom:clamp(36px,5vw,60px)}
+.hm .hm-note{font-size:.875rem;color:var(--soft)}
+.hm .hm-link{font-weight:600;color:inherit;text-decoration:underline;text-underline-offset:5px}
+.hm :focus-visible{outline:3px solid var(--dg-blue);outline-offset:3px}
+.hm.hm-night{background:var(--dg-navy);color:#fff;--soft:#b9c4e6}.hm.hm-mist{background:var(--mist)}
+/* Promise */
+.hm-promise{display:grid;gap:36px}.hm-promise .hm-big{font-size:clamp(2.75rem,8.4vw,7rem);font-weight:700;line-height:1.04;letter-spacing:var(--track);max-width:none}
+.hm-promise .hm-big span{display:block}.hm-promise div{display:flex;flex-wrap:wrap;gap:16px 40px;justify-content:space-between;align-items:center}
+/* Challenges: swipe gallery */
+.hm-challenges{padding-inline:0}.hm-challenges .hm-head{margin-inline:var(--gut)}
+.hm-bar{display:flex;flex-wrap:wrap;gap:20px;justify-content:space-between;align-items:end}.hm-arrows{display:flex;gap:12px}
+.hm-arrows button{width:48px;height:48px;border:0;border-radius:50%;background:#e2e7f4;color:var(--ink);cursor:pointer;display:grid;place-items:center;transition:background .2s}.hm-arrows button:hover{background:#cfd7ec}.hm-arrows button:disabled{opacity:.4;cursor:default}
+.hm-arrows svg{width:20px}[dir=rtl] .hm-arrows svg{transform:scaleX(-1)}
+.hm-rail{display:flex;gap:var(--gap);overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding:4px var(--gut);scroll-padding-inline:var(--gut)}.hm-rail::-webkit-scrollbar{display:none}
+.hm-rail article{flex:0 0 min(80vw,370px);min-height:430px;scroll-snap-align:start;border-radius:var(--r);padding:32px;display:flex;flex-direction:column;gap:14px;background:var(--bg);color:var(--fg,var(--dg-navy))}
+.hm-rail .hm-tag{font-weight:600;font-size:1rem}.hm-rail h3{font-size:clamp(1.625rem,2.5vw,2.125rem);line-height:1.14}.hm-rail article p:last-child{margin-top:auto}
+.hm-after{margin:36px var(--gut) 0}
+/* Two hotels: interactive comparison */
+.hm-hotels{display:grid;grid-template-columns:1fr 1.1fr;gap:clamp(32px,6vw,88px);align-items:center}.hm-hotels .hm-copy{display:grid;gap:20px}
+.hm-panel{background:#fff;border-radius:var(--r);padding:clamp(22px,3vw,36px)}
+.hm-switch{display:grid;grid-template-columns:1fr 1fr;background:var(--mist);border-radius:99px;padding:5px;border:0;margin:0 0 28px}
+.hm-switch label{position:relative;display:grid;place-items:center;min-height:46px;border-radius:99px;font-weight:600;cursor:pointer}.hm-switch input{position:absolute;opacity:0}.hm-switch label:has(:checked){background:var(--dg-navy);color:#fff}.hm-switch label:has(:focus-visible){outline:3px solid var(--dg-blue);outline-offset:2px}
+.hm-funnel{display:grid;gap:10px;margin:0 0 26px;padding:0;list-style:none}.hm-funnel li{display:grid;grid-template-columns:8.5em 1fr;align-items:center;gap:12px;font-size:.9375rem}
+.hm-funnel i{display:block;height:44px;border-radius:12px;background:var(--dg-blue);width:var(--w);transition:width .7s var(--ease),background .4s}.hm-funnel .hm-weak i{background:var(--coral)}
+.hm-answer{display:grid;gap:8px;min-height:8.5em}.hm-answer[hidden]{display:none}.hm-panel .hm-note{margin-top:16px}
+/* Disciplines */
+.hm-tiles{display:grid;grid-template-columns:repeat(5,1fr);gap:var(--gap)}
+.hm-tiles a{grid-column:span 2;min-height:330px;padding:34px;border-radius:var(--r);background:var(--bg);color:var(--fg,var(--dg-navy));text-decoration:none;display:flex;flex-direction:column;gap:14px;transition:transform .5s var(--ease)}
+.hm-tiles a:nth-child(1),.hm-tiles a:nth-child(4){grid-column:span 3}.hm-tiles a:hover{transform:translateY(-4px);text-decoration:none}
+.hm-tiles h3{font-size:clamp(1.875rem,3.6vw,3rem);line-height:1.05}.hm-tiles b{font-weight:600;margin-top:auto}.hm-tiles a:hover b{text-decoration:underline;text-underline-offset:5px}
+.hm-after-tiles{margin-top:32px!important}
+/* AI */
+.hm-ai{display:grid;grid-template-columns:1fr 1fr;gap:clamp(32px,6vw,96px)}.hm-ai .hm-copy{display:grid;gap:22px;align-content:start;justify-items:start}
+.hm-ai dl{margin:0}.hm-ai dl div{padding:22px 0;border-top:1px solid #35427a}.hm-ai dt{font-size:1.25rem;font-weight:600}.hm-ai dd{margin:6px 0 0;color:var(--soft);line-height:1.55}
+/* Method: the logo draws itself, one stroke per step */
+.hm-method{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,6vw,96px)}
+.hm-stage{position:sticky;top:96px;height:calc(100svh - 128px);max-height:640px;border-radius:var(--r);background:var(--mist);display:grid;place-items:center}
+.hm-stage svg{width:62%;overflow:visible}.hm-stage path,.hm-stage circle{fill:none;stroke-width:32;stroke-linecap:round;transition:stroke-dashoffset 1s var(--ease),opacity .5s}
+.hm-stage path{stroke-dasharray:1;stroke-dashoffset:0}.hm-stage circle{fill:var(--dg-green)}
+.hm-js .hm-stage path{stroke-dashoffset:1;opacity:0}.hm-js .hm-stage circle{opacity:0}
+.hm-js .hm-stage[data-at="1"] .hm-p1,.hm-js .hm-stage[data-at="2"] :is(.hm-p1,.hm-p2),.hm-js .hm-stage[data-at="3"] :is(.hm-p1,.hm-p2,.hm-p3),.hm-js .hm-stage[data-at="4"] :is(path,circle){stroke-dashoffset:0;opacity:1}
+.hm-steps{margin:0;padding:0;list-style:none}.hm-steps li{min-height:66svh;display:grid;align-content:center;gap:14px}.hm-steps h3{font-size:clamp(2rem,4.2vw,3.5rem);line-height:1.05}
+/* Collective */
+.hm-pair{display:grid;grid-template-columns:1fr 1fr;gap:var(--gap)}.hm-pair article{border-radius:var(--r);background:#fff;padding:36px;display:grid;gap:16px;align-content:start;justify-items:start}
+/* Closing call */
+.hm-close{text-align:center;display:grid;justify-items:center;gap:26px}.hm-close .hm-row{display:flex;flex-wrap:wrap;gap:14px;justify-content:center}.hm-night .btn.line{color:#fff;border-color:#fff}.hm-night .btn.line:hover{background:#fff;color:var(--dg-navy);border-color:#fff}
+@media(max-width:833px){
+  .hm-hotels,.hm-ai,.hm-pair,.hm-method{grid-template-columns:1fr}.hm-method{gap:0}
+  .hm-tiles a,.hm-tiles a:nth-child(1),.hm-tiles a:nth-child(4){grid-column:span 5;min-height:250px;padding:28px}
+  .hm-stage{top:76px;height:40svh;z-index:1}.hm-stage svg{width:auto;height:74%}.hm-steps li{min-height:46svh}
+  .hm-funnel li{grid-template-columns:1fr;gap:4px}.hm-funnel i{height:32px}
+}
+@media(prefers-reduced-motion:reduce){.hm *{transition:none!important}}
+/* Works without v2.css, which the Arabic pages do not load */
+.hm{--dg-navy:#0B1545;--dg-blue:#0066FF;--dg-green:#12D6A0}.hm .dg-container{max-width:1180px;margin-inline:auto}
+/* Discipline tiles that hold several links, and the ways of working list (Arabic page) */
+.hm-group{grid-column:span 2;padding:34px;border-radius:var(--r);background:var(--bg);color:var(--dg-navy)}.hm-group:nth-child(1),.hm-group:nth-child(4){grid-column:span 3}
+.hm-group ul{margin:26px 0 0;padding:0;list-style:none}.hm-group li{border-top:1px solid rgb(11 21 69/.22)}
+.hm .hm-group a{display:block;min-height:0;padding:14px 0;background:none;border-radius:0;color:inherit;text-decoration:none}.hm .hm-group a:hover{transform:none}.hm .hm-group b{display:block;font-weight:600;margin:0}.hm-group a:hover b{text-decoration:underline;text-underline-offset:6px}.hm-group span{font-size:.9375rem}
+.hm-ways{columns:2;column-gap:clamp(32px,6vw,96px);margin:0}.hm-ways div{break-inside:avoid;padding:22px 0;border-top:1px solid #cdd4e8}.hm-ways dt{font-size:1.1875rem;font-weight:600}.hm-ways dd{margin:6px 0 0;color:var(--soft)}
+@media(max-width:833px){.hm-group,.hm-group:nth-child(1),.hm-group:nth-child(4){grid-column:span 5;padding:28px}.hm-ways{columns:1}}
+/* Arabic letterforms need taller lines and no negative tracking */
+[lang=ar] .hm h2{line-height:1.4;letter-spacing:0}[lang=ar] .hm h3{line-height:1.5;letter-spacing:0}[lang=ar] .hm :is(p,dd,span){line-height:1.85}
+[lang=ar] .hm-promise .hm-big{letter-spacing:0}[lang=ar] .hm-promise .hm-big span{line-height:1.4}
+.hm-onwhite article{background:var(--mist)}
