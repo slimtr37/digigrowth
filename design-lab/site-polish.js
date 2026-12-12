@@ -38,12 +38,4 @@
     if(e.matches){io.disconnect();root.classList.remove('lab-motion-ready');targets.forEach(el=>el.classList.add('lab-visible'))}
   });
 })();
-/* Load original brand symbols on all lab pages from this script's own folder.
- * No modification to the homepage hero and no third-party icon library. */
-(()=>{
-  const self=document.currentScript;
-  if(!document.body?.classList.contains('lab-site') || !self?.src)return;
-  const script=document.createElement('script');
-  script.src=new URL('dg-icons.js',self.src).href;
-  document.head.appendChild(script);
-})();
+/* Icon artwork is referenced directly by HTML; no JS injection needed. */
