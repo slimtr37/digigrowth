@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta name="robots" content="noindex,nofollow">
+<title>Digi Growth — Signature Flow logo animation preview</title>
+<style>
+@font-face{font-family:Alexandria;src:url("../assets/fonts/alexandria-latin.woff2") format("woff2");font-display:swap}
+:root{--navy:#0B1545;--yellow:#FFC700;--coral:#FF4D5E;--purple:#B03BE8;--blue:#0066FF;--mint:#12D6A0}
+*{box-sizing:border-box}
+html{background:#fff}
+body{margin:0;color:var(--navy);font:400 16px/1.6 Alexandria,Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+.skip{position:absolute;left:-999px;top:10px}.skip:focus{left:12px;background:white;z-index:2}
+.preview-top{display:flex;justify-content:space-between;align-items:center;padding:19px clamp(20px,5vw,60px);border-bottom:1px solid #e8eaf2}
+.preview-top img{width:145px;height:auto}
+.preview-top span{font-size:11px;letter-spacing:.14em;font-weight:700;color:#697391}
+main{min-height:calc(100svh - 112px);display:grid;place-items:center;padding:52px 24px 72px;background:radial-gradient(ellipse 70% 48% at 50% 41%,#f3f5fd 0%,#fff 82%)}
+.hero{width:min(100%,1090px);text-align:center}
+.eyebrow{display:block;color:#65708b;font-size:11px;text-transform:uppercase;letter-spacing:.17em;font-weight:750;margin-bottom:24px}
+h1{font-size:clamp(34px,5vw,67px);letter-spacing:-.055em;line-height:1.09;margin:0 auto 22px;max-width:14em;font-weight:700}
+h1 em{font-style:normal;background:linear-gradient(100deg,#ff597b,#9038dd,#0066ff);color:transparent;background-clip:text;-webkit-background-clip:text}
+.intro{max-width:51em;margin:0 auto;color:#59637e;font-size:clamp(15px,1.7vw,19px)}
+.stage{width:min(100%,950px);min-height:245px;display:grid;place-items:center;position:relative;margin:15px auto 0;padding:28px 0}
+.signature{width:100%;height:auto;display:block;overflow:visible}
+.signature .path{fill:none;stroke-width:34;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:var(--length,400);stroke-dashoffset:var(--length,400)}
+.signature .navy-path{stroke:#0B1545}
+.signature .accent-one{stroke:url(#ga-preview)}
+.signature .accent-two{stroke:url(#gb-preview);stroke-linecap:butt}
+.signature .accent-three{stroke:url(#gc-preview)}
+.signature .mark-dot{fill:#12D6A0;transform-box:fill-box;transform-origin:center;transform:scale(0);opacity:0}
+.signature .original-final{opacity:1}
+.signature .sheen{opacity:0;pointer-events:none}
+.signature.is-playing .navy-path{animation:drawStroke .98s .2s cubic-bezier(.45,0,.15,1) forwards}
+.signature.is-playing .accent-one{animation:drawStroke .82s 1.02s cubic-bezier(.43,0,.15,1) forwards}
+.signature.is-playing .accent-two{animation:drawStroke .8s 1.43s cubic-bezier(.43,0,.15,1) forwards}
+.signature.is-playing .accent-three{animation:drawStroke .72s 1.92s cubic-bezier(.43,0,.15,1) forwards}
+.signature.is-playing .mark-dot{animation:dotArrive .62s 2.37s cubic-bezier(.16,1,.3,1) forwards}
+.signature.is-playing .original-final{opacity:0;animation:fullLogoReveal .85s 2.6s ease-out forwards}
+.signature.is-playing .draw-group{animation:removePaths .4s 2.7s ease-out forwards}
+.signature.is-playing .sheen{animation:sheen .9s 2.55s ease-in-out}
+@keyframes drawStroke{to{stroke-dashoffset:0}}
+@keyframes dotArrive{0%{opacity:0;transform:translateY(-12px) scale(0)}65%{opacity:1;transform:translateY(2px) scale(1.08)}100%{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes fullLogoReveal{to{opacity:1}}
+@keyframes removePaths{to{opacity:0}}
+@keyframes sheen{0%,100%{opacity:0}40%{opacity:.28}70%{opacity:.12}}
+.actions{display:flex;align-items:center;justify-content:center;gap:13px;flex-wrap:wrap;margin-top:6px}
+button,.site-link{font:650 14px/1.2 Alexandria,system-ui,sans-serif;border-radius:100px;padding:15px 24px;min-height:48px;display:inline-flex;justify-content:center;align-items:center;cursor:pointer;text-decoration:none}
+button{color:white;background:#0066FF;border:2px solid #0066FF;transition:transform .2s,background .2s}
+button:hover{background:#0055d4;transform:translateY(-2px)}
+.site-link{background:white;border:2px solid #e0e4f0;color:var(--navy)}
+.site-link:hover{border-color:#0066FF}
+.note{font-size:12px;color:#67718e;margin:24px auto 0;max-width:55em}
+.meta{display:flex;justify-content:center;gap:11px;align-items:center;margin-bottom:12px}
+.meta i{width:7px;height:7px;border-radius:50%;display:block}
+footer{text-align:center;padding:18px;color:#66728e;font-size:12px;border-top:1px solid #edf0f5}
+:focus-visible{outline:3px solid #0066ff;outline-offset:5px}
+@media(max-width:680px){
+.preview-top{padding:17px 20px}.preview-top img{width:130px}
+main{padding:58px 18px}
+.stage{padding:9px 0;min-height:150px;margin:23px auto}
+h1{font-size:clamp(32px,9vw,47px)}
+.intro{font-size:15px}
+.signature{width:112%;max-width:none;margin-left:-6%}
+.actions{flex-direction:column}
+.actions>*{width:min(100%,310px)}
+}
+@media(prefers-reduced-motion:reduce){
+.signature .draw-group,.signature .sheen{display:none!important}
+.signature .original-final{opacity:1!important;animation:none!important}
+.signature.is-playing *{animation:none!important}
+button{transition:none}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+<header class="preview-top"><img src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%2224%2026%201011%20254%22%20role%3D%22img%22%20aria-label%3D%22DigiGrowth%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22ga%22%20gradientUnits%3D%22userSpaceOnUse%22%20x1%3D%2248%22%20y1%3D%22180%22%20x2%3D%22152%22%20y2%3D%22180%22%3E%3Cstop%20offset%3D%22.14%22%20stop-color%3D%22%23FFC700%22%2F%3E%3Cstop%20offset%3D%22.82%22%20stop-color%3D%22%23FF4D5E%22%2F%3E%3C%2FlinearGradient%3E%3ClinearGradient%20id%3D%22gb%22%20gradientUnits%3D%22userSpaceOnUse%22%20x1%3D%22152%22%20y1%3D%22120%22%20x2%3D%22256%22%20y2%3D%22120%22%3E%3Cstop%20offset%3D%22.18%22%20stop-color%3D%22%23FF4D5E%22%2F%3E%3Cstop%20offset%3D%22.5%22%20stop-color%3D%22%23B03BE8%22%2F%3E%3Cstop%20offset%3D%22.82%22%20stop-color%3D%22%230066FF%22%2F%3E%3C%2FlinearGradient%3E%3ClinearGradient%20id%3D%22gc%22%20gradientUnits%3D%22userSpaceOnUse%22%20x1%3D%22256%22%20y1%3D%22190%22%20x2%3D%22166%22%20y2%3D%22250%22%3E%3Cstop%20offset%3D%22.2%22%20stop-color%3D%22%230066FF%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%2312D6A0%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Cg%20fill%3D%22none%22%20stroke-width%3D%2234%22%20stroke-linecap%3D%22round%22%3E%3Cg%20stroke%3D%22%230B1545%22%3E%3Cpath%20d%3D%22M48%20150a52%2052%200%200%201%20104%200V50%22%2F%3E%3Cpath%20d%3D%22M152%20150a52%2052%200%200%200%20104%200%22%2F%3E%3C%2Fg%3E%3Cpath%20stroke%3D%22url(%23ga)%22%20d%3D%22M48%20150a52%2052%200%200%200%20104%200%22%2F%3E%3Cpath%20stroke%3D%22url(%23gc)%22%20d%3D%22M256%20150v54a52%2052%200%200%201-97%2026%22%2F%3E%3Cpath%20stroke%3D%22url(%23gb)%22%20stroke-linecap%3D%22butt%22%20d%3D%22M152%20151v-1a52%2052%200%200%201%20104%200v1%22%2F%3E%3C%2Fg%3E%3Ccircle%20cx%3D%22256%22%20cy%3D%2256%22%20r%3D%2219%22%20fill%3D%22%2312D6A0%22%2F%3E%3Cpath%20fill%3D%22%230B1545%22%20d%3D%22M365.6%20106.3Q376.2%20106.3%20384.8%20109.6Q393.5%20112.8%20399.8%20118.8Q406.1%20124.7%20409.6%20133Q413%20141.2%20413%20151.1Q413%20161.1%20409.5%20169.3Q406.1%20177.5%20399.7%20183.5Q393.3%20189.5%20384.4%20192.8Q375.5%20196%20364.8%20196H327.3V106.3ZM366.1%20178.4Q371.5%20178.4%20376%20176.5Q380.5%20174.5%20383.8%20170.9Q387.1%20167.3%20389%20162.3Q390.8%20157.4%20390.8%20151.3Q390.8%20145.2%20388.9%20140.2Q387%20135.2%20383.5%20131.5Q380.1%20127.8%20375.4%20125.9Q370.7%20123.9%20365.1%20123.9H349.1V178.4ZM421.6%20127.1H442.7V196H421.6ZM432.2%2096Q437.1%2096%20440.3%2099.2Q443.5%20102.4%20443.5%20107.4Q443.5%20112.3%20440.3%20115.5Q437.1%20118.7%20432.2%20118.7Q427.3%20118.7%20424.1%20115.5Q420.8%20112.3%20420.8%20107.4Q420.8%20102.4%20424.1%2099.2Q427.3%2096%20432.2%2096ZM522.5%20189.7Q522.5%20199.5%20517.8%20206.7Q513.2%20213.8%20504.9%20217.7Q496.6%20221.6%20485.4%20221.6Q476.5%20221.6%20468.6%20219.1Q460.8%20216.5%20454.9%20212.6L462.5%20198.2Q467.2%20201.5%20472.7%20203.3Q478.1%20205.1%20483.9%20205.1Q489.3%20205.1%20493.3%20203.3Q497.2%20201.5%20499.3%20198.1Q501.4%20194.8%20501.4%20190.3V127.1H522.5ZM480.7%20126.3Q489.3%20126.3%20495.4%20130.3Q501.5%20134.3%20504.7%20141.6Q507.9%20149%20507.9%20159.1Q507.9%20169.4%20504.8%20176.8Q501.7%20184.3%20495.7%20188.3Q489.7%20192.3%20481.2%20192.3Q472.4%20192.3%20465.7%20188.2Q459%20184%20455.2%20176.5Q451.3%20169%20451.3%20159Q451.3%20149.2%20455.1%20141.9Q458.8%20134.6%20465.4%20130.5Q472.1%20126.3%20480.7%20126.3ZM486.4%20142.2Q481.9%20142.2%20478.5%20144.3Q475.1%20146.5%20473.2%20150.5Q471.3%20154.4%20471.2%20159.6Q471.3%20164.7%20473.2%20168.6Q475.1%20172.6%20478.5%20174.8Q481.8%20176.9%20486.4%20176.9Q490.8%20176.9%20494.2%20174.8Q497.6%20172.6%20499.5%20168.6Q501.4%20164.7%20501.4%20159.6Q501.4%20154.4%20499.5%20150.4Q497.6%20146.5%20494.2%20144.3Q490.8%20142.2%20486.4%20142.2ZM536%20127.1H557.2V196H536ZM546.6%2096Q551.6%2096%20554.8%2099.2Q558%20102.4%20558%20107.4Q558%20112.3%20554.8%20115.5Q551.6%20118.7%20546.6%20118.7Q541.7%20118.7%20538.5%20115.5Q535.3%20112.3%20535.3%20107.4Q535.3%20102.4%20538.5%2099.2Q541.7%2096%20546.6%2096ZM639%20133.3Q634.1%20128.6%20627.7%20125.9Q621.2%20123.2%20614.8%20123.2Q609.1%20123.2%20604.2%20125.3Q599.4%20127.5%20595.7%20131.3Q592.1%20135%20590.1%20140.1Q588%20145.2%20588%20151.1Q588%20157%20590.1%20162.1Q592.2%20167.2%20595.8%20171.1Q599.5%20174.9%20604.4%20177.1Q609.3%20179.2%20615%20179.2Q620.2%20179.2%20626.5%20176.8Q632.8%20174.4%20638%20170.4L650.4%20185.7Q645.7%20189.1%20639.5%20191.8Q633.2%20194.5%20626.5%20196Q619.8%20197.5%20613.5%20197.5Q603.3%20197.5%20594.6%20194Q585.9%20190.5%20579.4%20184.2Q572.9%20177.9%20569.3%20169.4Q565.7%20160.9%20565.7%20151.1Q565.7%20141.2%20569.4%20132.9Q573.1%20124.5%20579.7%20118.2Q586.4%20111.9%20595.4%20108.4Q604.4%20105%20614.9%20105Q621.6%20105%20628.2%20106.6Q634.8%20108.2%20640.8%20111.2Q646.8%20114.1%20651.3%20118.3ZM631.5%20150.6H650.4V185.7H631.5ZM706.7%20145.4Q699.9%20144.7%20694.8%20146.8Q689.7%20148.9%20686.9%20153Q684.1%20157.2%20684.1%20162.9L679%20162Q679%20150.7%20682.4%20142.7Q685.7%20134.7%20692%20130.5Q698.2%20126.2%20706.7%20126.2ZM663%20127.1H684.2V196H663ZM744.9%20126.3Q756.1%20126.3%20764.5%20130.7Q772.9%20135.1%20777.6%20143Q782.2%20150.9%20782.2%20161.5Q782.2%20172%20777.6%20180Q772.9%20187.9%20764.5%20192.3Q756.1%20196.7%20744.9%20196.7Q733.7%20196.7%20725.2%20192.3Q716.8%20187.9%20712.1%20180Q707.5%20172%20707.5%20161.5Q707.5%20150.9%20712.1%20143Q716.8%20135.1%20725.2%20130.7Q733.7%20126.3%20744.9%20126.3ZM744.9%20143.3Q740.1%20143.3%20736.5%20145.6Q732.8%20147.9%20730.8%20152.1Q728.8%20156.3%20728.8%20161.7Q728.8%20167.3%20730.8%20171.4Q732.8%20175.6%20736.5%20177.9Q740.1%20180.3%20744.9%20180.3Q749.7%20180.3%20753.3%20177.9Q756.9%20175.6%20758.9%20171.4Q760.9%20167.3%20760.9%20161.7Q760.9%20156.3%20758.9%20152.1Q756.9%20147.9%20753.3%20145.6Q749.7%20143.3%20744.9%20143.3ZM781.2%20127.1H802.8L817.5%20175.6L831.7%20127.1H852.2L866.6%20175.6L881.1%20127.1H902L876.8%20196H855.6L841.6%20151.3L827.6%20196H806.4ZM930.5%20172Q930.5%20176.3%20932.2%20178.1Q934%20179.9%20937%20179.8Q938.9%20179.8%20941.1%20179.2Q943.3%20178.5%20945.9%20177.3L950.1%20192.2Q946.4%20194.4%20941.6%20195.7Q936.8%20196.9%20931.9%20196.9Q925.4%20196.9%20920.3%20194.5Q915.2%20192.1%20912.3%20187.3Q909.4%20182.5%20909.4%20175.4V111.1H930.5ZM899.8%20130.2H948.9V144.2H899.8ZM1006.9%20158.5Q1006.9%20152.2%201003.5%20148.6Q1000.1%20145%20994.2%20145Q987.4%20145%20983.4%20149.8Q979.5%20154.6%20979.5%20162H974.3Q974.3%20150%20977.8%20142.1Q981.3%20134.1%20987.7%20130.2Q994.1%20126.2%201002.9%20126.2Q1010.6%20126.2%201016.2%20129.4Q1021.9%20132.7%201025%20138.6Q1028.1%20144.5%201028.1%20152.6V196H1006.9ZM958.3%20101H979.5V196H958.3Z%22%2F%3E%3C%2Fsvg%3E" alt="Digi Growth"><span>ANIMATION CONCEPT / A</span></header>
+<main id="content">
+<section class="hero" aria-labelledby="hero-title">
+<span class="eyebrow">Digital business consulting &amp; execution</span>
+<h1 id="hero-title">Your business is unique. <em>Your strategy should be too.</em></h1>
+<p class="intro">Senior expertise in research, strategy, communication, technology and execution—brought together around the business you actually run.</p>
+<div class="stage">
+<!-- The mark paths and full final artwork are exact copies of the existing repository SVGs. No redrawing or redesign. -->
+<svg id="animated-logo" class="signature" viewBox="24 26 1011 254" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Digi Growth logo: navy lettering, multicolored flowing d-g mark, and green dot">
+<defs>
+<linearGradient id="ga-preview" gradientUnits="userSpaceOnUse" x1="48" y1="180" x2="152" y2="180"><stop offset=".14" stop-color="#FFC700"/><stop offset=".82" stop-color="#FF4D5E"/></linearGradient>
+<linearGradient id="gb-preview" gradientUnits="userSpaceOnUse" x1="152" y1="120" x2="256" y2="120"><stop offset=".18" stop-color="#FF4D5E"/><stop offset=".5" stop-color="#B03BE8"/><stop offset=".82" stop-color="#0066FF"/></linearGradient>
+<linearGradient id="gc-preview" gradientUnits="userSpaceOnUse" x1="256" y1="190" x2="166" y2="250"><stop offset=".2" stop-color="#0066FF"/><stop offset="1" stop-color="#12D6A0"/></linearGradient>
+<linearGradient id="logoSheen" x1="0" x2="1"><stop stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".85"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+</defs>
+<g class="draw-group" fill="none" stroke-width="34" stroke-linecap="round">
+<path class="path navy-path" d="M48 150a52 52 0 0 1 104 0V50"/>
+<path class="path navy-path" d="M152 150a52 52 0 0 0 104 0"/>
+<path class="path accent-one" d="M48 150a52 52 0 0 0 104 0"/>
+<path class="path accent-two" d="M152 151v-1a52 52 0 0 1 104 0v1"/>
+<path class="path accent-three" d="M256 150v54a52 52 0 0 1-97 26"/>
+<circle class="mark-dot" cx="256" cy="56" r="19"/>
+</g>
+<g class="original-final"><defs><linearGradient id="ga" gradientUnits="userSpaceOnUse" x1="48" y1="180" x2="152" y2="180"><stop offset=".14" stop-color="#FFC700"/><stop offset=".82" stop-color="#FF4D5E"/></linearGradient><linearGradient id="gb" gradientUnits="userSpaceOnUse" x1="152" y1="120" x2="256" y2="120"><stop offset=".18" stop-color="#FF4D5E"/><stop offset=".5" stop-color="#B03BE8"/><stop offset=".82" stop-color="#0066FF"/></linearGradient><linearGradient id="gc" gradientUnits="userSpaceOnUse" x1="256" y1="190" x2="166" y2="250"><stop offset=".2" stop-color="#0066FF"/><stop offset="1" stop-color="#12D6A0"/></linearGradient></defs><g fill="none" stroke-width="34" stroke-linecap="round"><g stroke="#0B1545"><path d="M48 150a52 52 0 0 1 104 0V50"/><path d="M152 150a52 52 0 0 0 104 0"/></g><path stroke="url(#ga)" d="M48 150a52 52 0 0 0 104 0"/><path stroke="url(#gc)" d="M256 150v54a52 52 0 0 1-97 26"/><path stroke="url(#gb)" stroke-linecap="butt" d="M152 151v-1a52 52 0 0 1 104 0v1"/></g><circle cx="256" cy="56" r="19" fill="#12D6A0"/><path fill="#0B1545" d="M365.6 106.3Q376.2 106.3 384.8 109.6Q393.5 112.8 399.8 118.8Q406.1 124.7 409.6 133Q413 141.2 413 151.1Q413 161.1 409.5 169.3Q406.1 177.5 399.7 183.5Q393.3 189.5 384.4 192.8Q375.5 196 364.8 196H327.3V106.3ZM366.1 178.4Q371.5 178.4 376 176.5Q380.5 174.5 383.8 170.9Q387.1 167.3 389 162.3Q390.8 157.4 390.8 151.3Q390.8 145.2 388.9 140.2Q387 135.2 383.5 131.5Q380.1 127.8 375.4 125.9Q370.7 123.9 365.1 123.9H349.1V178.4ZM421.6 127.1H442.7V196H421.6ZM432.2 96Q437.1 96 440.3 99.2Q443.5 102.4 443.5 107.4Q443.5 112.3 440.3 115.5Q437.1 118.7 432.2 118.7Q427.3 118.7 424.1 115.5Q420.8 112.3 420.8 107.4Q420.8 102.4 424.1 99.2Q427.3 96 432.2 96ZM522.5 189.7Q522.5 199.5 517.8 206.7Q513.2 213.8 504.9 217.7Q496.6 221.6 485.4 221.6Q476.5 221.6 468.6 219.1Q460.8 216.5 454.9 212.6L462.5 198.2Q467.2 201.5 472.7 203.3Q478.1 205.1 483.9 205.1Q489.3 205.1 493.3 203.3Q497.2 201.5 499.3 198.1Q501.4 194.8 501.4 190.3V127.1H522.5ZM480.7 126.3Q489.3 126.3 495.4 130.3Q501.5 134.3 504.7 141.6Q507.9 149 507.9 159.1Q507.9 169.4 504.8 176.8Q501.7 184.3 495.7 188.3Q489.7 192.3 481.2 192.3Q472.4 192.3 465.7 188.2Q459 184 455.2 176.5Q451.3 169 451.3 159Q451.3 149.2 455.1 141.9Q458.8 134.6 465.4 130.5Q472.1 126.3 480.7 126.3ZM486.4 142.2Q481.9 142.2 478.5 144.3Q475.1 146.5 473.2 150.5Q471.3 154.4 471.2 159.6Q471.3 164.7 473.2 168.6Q475.1 172.6 478.5 174.8Q481.8 176.9 486.4 176.9Q490.8 176.9 494.2 174.8Q497.6 172.6 499.5 168.6Q501.4 164.7 501.4 159.6Q501.4 154.4 499.5 150.4Q497.6 146.5 494.2 144.3Q490.8 142.2 486.4 142.2ZM536 127.1H557.2V196H536ZM546.6 96Q551.6 96 554.8 99.2Q558 102.4 558 107.4Q558 112.3 554.8 115.5Q551.6 118.7 546.6 118.7Q541.7 118.7 538.5 115.5Q535.3 112.3 535.3 107.4Q535.3 102.4 538.5 99.2Q541.7 96 546.6 96ZM639 133.3Q634.1 128.6 627.7 125.9Q621.2 123.2 614.8 123.2Q609.1 123.2 604.2 125.3Q599.4 127.5 595.7 131.3Q592.1 135 590.1 140.1Q588 145.2 588 151.1Q588 157 590.1 162.1Q592.2 167.2 595.8 171.1Q599.5 174.9 604.4 177.1Q609.3 179.2 615 179.2Q620.2 179.2 626.5 176.8Q632.8 174.4 638 170.4L650.4 185.7Q645.7 189.1 639.5 191.8Q633.2 194.5 626.5 196Q619.8 197.5 613.5 197.5Q603.3 197.5 594.6 194Q585.9 190.5 579.4 184.2Q572.9 177.9 569.3 169.4Q565.7 160.9 565.7 151.1Q565.7 141.2 569.4 132.9Q573.1 124.5 579.7 118.2Q586.4 111.9 595.4 108.4Q604.4 105 614.9 105Q621.6 105 628.2 106.6Q634.8 108.2 640.8 111.2Q646.8 114.1 651.3 118.3ZM631.5 150.6H650.4V185.7H631.5ZM706.7 145.4Q699.9 144.7 694.8 146.8Q689.7 148.9 686.9 153Q684.1 157.2 684.1 162.9L679 162Q679 150.7 682.4 142.7Q685.7 134.7 692 130.5Q698.2 126.2 706.7 126.2ZM663 127.1H684.2V196H663ZM744.9 126.3Q756.1 126.3 764.5 130.7Q772.9 135.1 777.6 143Q782.2 150.9 782.2 161.5Q782.2 172 777.6 180Q772.9 187.9 764.5 192.3Q756.1 196.7 744.9 196.7Q733.7 196.7 725.2 192.3Q716.8 187.9 712.1 180Q707.5 172 707.5 161.5Q707.5 150.9 712.1 143Q716.8 135.1 725.2 130.7Q733.7 126.3 744.9 126.3ZM744.9 143.3Q740.1 143.3 736.5 145.6Q732.8 147.9 730.8 152.1Q728.8 156.3 728.8 161.7Q728.8 167.3 730.8 171.4Q732.8 175.6 736.5 177.9Q740.1 180.3 744.9 180.3Q749.7 180.3 753.3 177.9Q756.9 175.6 758.9 171.4Q760.9 167.3 760.9 161.7Q760.9 156.3 758.9 152.1Q756.9 147.9 753.3 145.6Q749.7 143.3 744.9 143.3ZM781.2 127.1H802.8L817.5 175.6L831.7 127.1H852.2L866.6 175.6L881.1 127.1H902L876.8 196H855.6L841.6 151.3L827.6 196H806.4ZM930.5 172Q930.5 176.3 932.2 178.1Q934 179.9 937 179.8Q938.9 179.8 941.1 179.2Q943.3 178.5 945.9 177.3L950.1 192.2Q946.4 194.4 941.6 195.7Q936.8 196.9 931.9 196.9Q925.4 196.9 920.3 194.5Q915.2 192.1 912.3 187.3Q909.4 182.5 909.4 175.4V111.1H930.5ZM899.8 130.2H948.9V144.2H899.8ZM1006.9 158.5Q1006.9 152.2 1003.5 148.6Q1000.1 145 994.2 145Q987.4 145 983.4 149.8Q979.5 154.6 979.5 162H974.3Q974.3 150 977.8 142.1Q981.3 134.1 987.7 130.2Q994.1 126.2 1002.9 126.2Q1010.6 126.2 1016.2 129.4Q1021.9 132.7 1025 138.6Q1028.1 144.5 1028.1 152.6V196H1006.9ZM958.3 101H979.5V196H958.3Z"/></g>
+<path class="sheen" d="M320 98V208" stroke="url(#logoSheen)" stroke-width="8"/>
+</svg>
+</div>
+<div class="meta" aria-hidden="true"><i style="background:#FFC700"></i><i style="background:#FF4D5E"></i><i style="background:#B03BE8"></i><i style="background:#0066FF"></i><i style="background:#12D6A0"></i></div>
+<div class="actions"><button id="replay" type="button" aria-label="Replay the Digi Growth logo animation">↻ &nbsp; Replay animation</button><a class="site-link" href="../index.html">Existing homepage ↗</a></div>
+<p class="note">Standalone vector preview · Exact original SVG paths and colors · ~3.5-second single-run animation · No continuous movement, no audio, no external libraries.</p>
+</section>
+</main>
+<footer>Signature Flow — design prototype only. The live Digi Growth homepage remains unchanged.</footer>
+<script>
+(() => {
+  const logo = document.getElementById('animated-logo');
+  const replay = document.getElementById('replay');
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+  // Use true path lengths so the draw finishes precisely at the existing SVG endpoints.
+  for (const path of logo.querySelectorAll('path.path')) {
+    const length = path.getTotalLength();
+    path.style.setProperty('--length', String(Math.ceil(length + 3)));
+  }
+  function start() {
+    if (reduce.matches) return;
+    logo.classList.remove('is-playing');
+    // Restart the CSS timeline reliably on repeated button clicks.
+    void logo.getBoundingClientRect().width;
+    logo.classList.add('is-playing');
+  }
+  if (!reduce.matches) start();
+  replay.addEventListener('click', start);
+  reduce.addEventListener?.('change', event => {
+    if (event.matches) logo.classList.remove('is-playing');
+    else start();
+  });
+})();
+</script>
+</body></html>
