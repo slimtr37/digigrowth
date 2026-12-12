@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#f9fbff">
+<title>Digi Growth | Growth Leads — Cinematic Hero Prototype</title>
+<style>
+@font-face{font-family:Alexandria;src:url("../assets/fonts/alexandria-latin.woff2") format("woff2");font-display:swap}
+:root{--ink:#0B1545;--blue:#0066FF;--green:#12D6A0;--coral:#FF4D5E;--yellow:#FFC700;--purple:#B03BE8}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:#fff;color:var(--ink);font:400 16px/1.6 Alexandria,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:inherit}button{font:inherit}.skip{position:absolute;top:8px;left:-999px;background:#fff;padding:8px 15px;z-index:20}.skip:focus{left:10px}
+.top{height:70px;padding:0 clamp(20px,5.4vw,90px);display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #e9ecf6;background:#ffffffd9;position:relative;z-index:5}
+.top img{width:148px;height:auto}.top small{font-size:11px;letter-spacing:.14em;font-weight:750;color:#67718e;text-transform:uppercase}
+.preview-hero{position:relative;isolation:isolate;overflow:hidden;min-height:clamp(720px,calc(100svh - 70px),1000px);display:grid;align-items:center;justify-items:center;padding:50px clamp(20px,5vw,80px) 108px;background:radial-gradient(ellipse 65% 60% at 50% 52%,#eff2ff 0%,#f9fbff 72%,#fff 100%)}
+.preview-hero:before{content:"";position:absolute;width:min(95vw,1050px);aspect-ratio:1;left:50%;top:45%;transform:translate(-50%,-50%);background:radial-gradient(circle,#e7edff92,transparent 67%);z-index:-2}
+.sequence{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;transform-origin:50% 50%;pointer-events:none;z-index:-1}
+.mark-trace{width:clamp(220px,35vw,360px);height:auto;display:block;overflow:visible;filter:drop-shadow(0 22px 35px #273b7920)}
+.mark-trace .outline{opacity:0;stroke-dasharray:var(--len);stroke-dashoffset:var(--len);fill:none;stroke:#0B1545;stroke-width:34;stroke-linecap:round}
+.mark-trace .trace-path{fill:none;stroke-width:34;stroke-linecap:round;stroke-dasharray:var(--len);stroke-dashoffset:var(--len)}
+.mark-trace #path-coral-violet{stroke-linecap:butt}
+.mark-trace #growth-guide{fill:none;stroke:#0B1545;stroke-width:1;opacity:0}
+.mark-trace #leader-dot{fill:var(--green);filter:drop-shadow(0 0 7px #12d6a06b);opacity:0}
+.sequence .step-caption{font-size:11px;text-transform:uppercase;letter-spacing:.2em;color:#7983a6;font-weight:750;height:20px;opacity:0;transition:opacity .3s}
+.sequence .full-logo{position:absolute;width:min(76vw,780px);opacity:0;transform:translateY(8px) scale(.97);transition:opacity .65s ease,transform .65s ease;filter:drop-shadow(0 14px 28px #293d6516)}
+.sequence .full-logo svg{width:100%;height:auto;display:block}
+.sequence.assembled .mark-trace,.sequence.assembled .step-caption{opacity:0;transition:opacity .36s}
+.sequence.assembled .full-logo{opacity:1;transform:translateY(0) scale(1)}
+.sequence.backdrop{transform:translate3d(0,-12%,0) scale(1.62);opacity:.125;transition:transform 1.05s cubic-bezier(.16,1,.3,1),opacity .98s ease}
+.sequence.backdrop .full-logo{filter:none}
+.sequence.backdrop .mark-trace{opacity:0}
+.intro-note{position:absolute;bottom:34px;font-size:11px;color:#7983a2;letter-spacing:.065em;text-align:center;padding:0 20px}
+.hero-copy{position:relative;text-align:center;width:min(100%,1030px);opacity:0;transform:translateY(26px);pointer-events:none;transition:opacity .95s .18s ease,transform .95s .18s cubic-bezier(.16,1,.3,1)}
+.hero-copy.visible{opacity:1;transform:translateY(0);pointer-events:auto}
+.eyebrow{color:#56648d;font-size:11px;font-weight:750;letter-spacing:.18em;text-transform:uppercase;display:block;margin-bottom:22px}
+h1{font-size:clamp(44px,6.6vw,91px);line-height:1.04;letter-spacing:-.06em;font-weight:700;max-width:13.5em;margin:0 auto}
+h1 em{font-style:normal;color:transparent;background:linear-gradient(99deg,#ff5270,#b03be8 53%,#0066ff);background-clip:text;-webkit-background-clip:text}
+.subtitle{font-size:clamp(16px,1.7vw,21px);color:#4b5779;line-height:1.68;max-width:38em;margin:26px auto 34px}
+.hero-actions{display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap}
+.cta,.secondary{padding:14px 24px;min-height:48px;border-radius:100px;text-decoration:none;font-size:14px;font-weight:700;display:inline-flex;align-items:center;justify-content:center;transition:transform .25s,background .25s}
+.cta{background:var(--blue);color:#fff;border:2px solid var(--blue)}.secondary{border:2px solid #cdd5e9;background:#fff8}.cta:hover,.secondary:hover{transform:translateY(-2px)}.cta:hover{background:#0052d1}
+.motto{margin-top:28px;font-size:13px;letter-spacing:.02em;color:#626e92}
+.controls{position:relative;padding:27px clamp(20px,5vw,80px);display:flex;gap:18px;flex-wrap:wrap;align-items:center;justify-content:space-between;border-top:1px solid #e9edf6;background:#fff}
+.controls p{margin:0;max-width:620px;font-size:13px;line-height:1.6;color:#65718d}
+.control-buttons{display:flex;gap:9px;flex-wrap:wrap}
+.control-buttons button{border:1px solid #d8deee;border-radius:50px;background:white;padding:10px 17px;min-height:42px;cursor:pointer;color:var(--ink);font-size:13px;font-weight:700}
+.control-buttons button:hover{border-color:var(--blue);background:#f4f7ff}
+.story{padding:70px clamp(20px,5vw,80px) 95px;max-width:1120px;margin:auto}
+.story h2{font-size:clamp(29px,3.2vw,46px);line-height:1.18;letter-spacing:-.045em;margin:0 0 30px}
+.story-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.story-grid article{border-top:4px solid var(--swatch);background:#f5f7fb;padding:26px 20px;border-radius:0 0 17px 17px}
+.story-grid strong{font-size:18px;display:block;margin-bottom:9px}
+.story-grid p{font-size:13px;color:#52607d;margin:0;line-height:1.65}
+footer{padding:24px;text-align:center;font-size:12px;color:#697690;border-top:1px solid #e7ebf4}
+:focus-visible{outline:3px solid #0066ff;outline-offset:4px}
+@media(max-width:750px){.preview-hero{min-height:760px;padding-top:64px;padding-bottom:110px}.sequence .full-logo{width:88vw}.sequence.backdrop{transform:translate3d(0,-13%,0) scale(1.9)}.hero-copy{margin-top:30px}.story-grid{grid-template-columns:repeat(2,minmax(0,1fr))}h1{font-size:clamp(39px,10.5vw,62px)}.top small{font-size:9px}.intro-note{font-size:10px}}
+@media(max-width:430px){.story-grid{grid-template-columns:1fr}.hero-actions{flex-direction:column}.hero-actions a{width:min(100%,320px)}.controls{flex-direction:column;align-items:flex-start}.preview-hero{min-height:780px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{animation:none!important;transition:none!important}.sequence{display:none}.hero-copy{opacity:1!important;transform:none!important;pointer-events:auto!important}.intro-note{display:none}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><img src="../assets/logo/logo.svg" alt="Digi Growth"><small>Growth Leads / Hero Motion Study</small></header>
+<main id="main">
+<section class="preview-hero" aria-label="Animated growth-led brand introduction">
+<div id="sequence" class="sequence" aria-hidden="true">
+<svg id="mark-trace" class="mark-trace" viewBox="24 26 258 254" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<linearGradient id="gold-coral" gradientUnits="userSpaceOnUse" x1="48" y1="180" x2="152" y2="180"><stop offset=".14" stop-color="#FFC700"/><stop offset=".82" stop-color="#FF4D5E"/></linearGradient>
+<linearGradient id="coral-violet" gradientUnits="userSpaceOnUse" x1="152" y1="120" x2="256" y2="120"><stop offset=".18" stop-color="#FF4D5E"/><stop offset=".5" stop-color="#B03BE8"/><stop offset=".82" stop-color="#0066FF"/></linearGradient>
+<linearGradient id="blue-mint" gradientUnits="userSpaceOnUse" x1="256" y1="190" x2="166" y2="250"><stop offset=".2" stop-color="#0066FF"/><stop offset="1" stop-color="#12D6A0"/></linearGradient>
+</defs>
+<!-- The visible logo contours below match assets/logo/mark.svg exactly. -->
+<path class="outline" id="outline-d" d="M48 150a52 52 0 0 1 104 0V50"/>
+<path class="outline" id="outline-g" d="M152 150a52 52 0 0 0 104 0"/>
+<path class="trace-path" id="path-gold-coral" stroke="url(#gold-coral)" d="M48 150a52 52 0 0 0 104 0"/>
+<path class="trace-path" id="path-coral-violet" stroke="url(#coral-violet)" d="M152 151v-1a52 52 0 0 1 104 0v1"/>
+<path class="trace-path" id="path-blue-mint" stroke="url(#blue-mint)" d="M256 150v54a52 52 0 0 1-97 26"/>
+<!-- Invisible transit segments keep the green growth leader continuous between brand paths. -->
+<path id="transit-start" fill="none" stroke="none" d="M256 56 C188 -6 70 34 48 150"/>
+<path id="transit-finish" fill="none" stroke="none" d="M159 230 C239 206 286 131 256 56"/>
+<circle id="leader-dot" cx="256" cy="56" r="19"/>
+</svg>
+<div class="full-logo"><svg class="final-logo-svg" xmlns="http://www.w3.org/2000/svg" viewBox="24 26 1011 254" role="img" aria-label="DigiGrowth"><defs><linearGradient id="ga" gradientUnits="userSpaceOnUse" x1="48" y1="180" x2="152" y2="180"><stop offset=".14" stop-color="#FFC700"/><stop offset=".82" stop-color="#FF4D5E"/></linearGradient><linearGradient id="gb" gradientUnits="userSpaceOnUse" x1="152" y1="120" x2="256" y2="120"><stop offset=".18" stop-color="#FF4D5E"/><stop offset=".5" stop-color="#B03BE8"/><stop offset=".82" stop-color="#0066FF"/></linearGradient><linearGradient id="gc" gradientUnits="userSpaceOnUse" x1="256" y1="190" x2="166" y2="250"><stop offset=".2" stop-color="#0066FF"/><stop offset="1" stop-color="#12D6A0"/></linearGradient></defs><g fill="none" stroke-width="34" stroke-linecap="round"><g stroke="#0B1545"><path d="M48 150a52 52 0 0 1 104 0V50"/><path d="M152 150a52 52 0 0 0 104 0"/></g><path stroke="url(#ga)" d="M48 150a52 52 0 0 0 104 0"/><path stroke="url(#gc)" d="M256 150v54a52 52 0 0 1-97 26"/><path stroke="url(#gb)" stroke-linecap="butt" d="M152 151v-1a52 52 0 0 1 104 0v1"/></g><circle cx="256" cy="56" r="19" fill="#12D6A0"/><path fill="#0B1545" d="M365.6 106.3Q376.2 106.3 384.8 109.6Q393.5 112.8 399.8 118.8Q406.1 124.7 409.6 133Q413 141.2 413 151.1Q413 161.1 409.5 169.3Q406.1 177.5 399.7 183.5Q393.3 189.5 384.4 192.8Q375.5 196 364.8 196H327.3V106.3ZM366.1 178.4Q371.5 178.4 376 176.5Q380.5 174.5 383.8 170.9Q387.1 167.3 389 162.3Q390.8 157.4 390.8 151.3Q390.8 145.2 388.9 140.2Q387 135.2 383.5 131.5Q380.1 127.8 375.4 125.9Q370.7 123.9 365.1 123.9H349.1V178.4ZM421.6 127.1H442.7V196H421.6ZM432.2 96Q437.1 96 440.3 99.2Q443.5 102.4 443.5 107.4Q443.5 112.3 440.3 115.5Q437.1 118.7 432.2 118.7Q427.3 118.7 424.1 115.5Q420.8 112.3 420.8 107.4Q420.8 102.4 424.1 99.2Q427.3 96 432.2 96ZM522.5 189.7Q522.5 199.5 517.8 206.7Q513.2 213.8 504.9 217.7Q496.6 221.6 485.4 221.6Q476.5 221.6 468.6 219.1Q460.8 216.5 454.9 212.6L462.5 198.2Q467.2 201.5 472.7 203.3Q478.1 205.1 483.9 205.1Q489.3 205.1 493.3 203.3Q497.2 201.5 499.3 198.1Q501.4 194.8 501.4 190.3V127.1H522.5ZM480.7 126.3Q489.3 126.3 495.4 130.3Q501.5 134.3 504.7 141.6Q507.9 149 507.9 159.1Q507.9 169.4 504.8 176.8Q501.7 184.3 495.7 188.3Q489.7 192.3 481.2 192.3Q472.4 192.3 465.7 188.2Q459 184 455.2 176.5Q451.3 169 451.3 159Q451.3 149.2 455.1 141.9Q458.8 134.6 465.4 130.5Q472.1 126.3 480.7 126.3ZM486.4 142.2Q481.9 142.2 478.5 144.3Q475.1 146.5 473.2 150.5Q471.3 154.4 471.2 159.6Q471.3 164.7 473.2 168.6Q475.1 172.6 478.5 174.8Q481.8 176.9 486.4 176.9Q490.8 176.9 494.2 174.8Q497.6 172.6 499.5 168.6Q501.4 164.7 501.4 159.6Q501.4 154.4 499.5 150.4Q497.6 146.5 494.2 144.3Q490.8 142.2 486.4 142.2ZM536 127.1H557.2V196H536ZM546.6 96Q551.6 96 554.8 99.2Q558 102.4 558 107.4Q558 112.3 554.8 115.5Q551.6 118.7 546.6 118.7Q541.7 118.7 538.5 115.5Q535.3 112.3 535.3 107.4Q535.3 102.4 538.5 99.2Q541.7 96 546.6 96ZM639 133.3Q634.1 128.6 627.7 125.9Q621.2 123.2 614.8 123.2Q609.1 123.2 604.2 125.3Q599.4 127.5 595.7 131.3Q592.1 135 590.1 140.1Q588 145.2 588 151.1Q588 157 590.1 162.1Q592.2 167.2 595.8 171.1Q599.5 174.9 604.4 177.1Q609.3 179.2 615 179.2Q620.2 179.2 626.5 176.8Q632.8 174.4 638 170.4L650.4 185.7Q645.7 189.1 639.5 191.8Q633.2 194.5 626.5 196Q619.8 197.5 613.5 197.5Q603.3 197.5 594.6 194Q585.9 190.5 579.4 184.2Q572.9 177.9 569.3 169.4Q565.7 160.9 565.7 151.1Q565.7 141.2 569.4 132.9Q573.1 124.5 579.7 118.2Q586.4 111.9 595.4 108.4Q604.4 105 614.9 105Q621.6 105 628.2 106.6Q634.8 108.2 640.8 111.2Q646.8 114.1 651.3 118.3ZM631.5 150.6H650.4V185.7H631.5ZM706.7 145.4Q699.9 144.7 694.8 146.8Q689.7 148.9 686.9 153Q684.1 157.2 684.1 162.9L679 162Q679 150.7 682.4 142.7Q685.7 134.7 692 130.5Q698.2 126.2 706.7 126.2ZM663 127.1H684.2V196H663ZM744.9 126.3Q756.1 126.3 764.5 130.7Q772.9 135.1 777.6 143Q782.2 150.9 782.2 161.5Q782.2 172 777.6 180Q772.9 187.9 764.5 192.3Q756.1 196.7 744.9 196.7Q733.7 196.7 725.2 192.3Q716.8 187.9 712.1 180Q707.5 172 707.5 161.5Q707.5 150.9 712.1 143Q716.8 135.1 725.2 130.7Q733.7 126.3 744.9 126.3ZM744.9 143.3Q740.1 143.3 736.5 145.6Q732.8 147.9 730.8 152.1Q728.8 156.3 728.8 161.7Q728.8 167.3 730.8 171.4Q732.8 175.6 736.5 177.9Q740.1 180.3 744.9 180.3Q749.7 180.3 753.3 177.9Q756.9 175.6 758.9 171.4Q760.9 167.3 760.9 161.7Q760.9 156.3 758.9 152.1Q756.9 147.9 753.3 145.6Q749.7 143.3 744.9 143.3ZM781.2 127.1H802.8L817.5 175.6L831.7 127.1H852.2L866.6 175.6L881.1 127.1H902L876.8 196H855.6L841.6 151.3L827.6 196H806.4ZM930.5 172Q930.5 176.3 932.2 178.1Q934 179.9 937 179.8Q938.9 179.8 941.1 179.2Q943.3 178.5 945.9 177.3L950.1 192.2Q946.4 194.4 941.6 195.7Q936.8 196.9 931.9 196.9Q925.4 196.9 920.3 194.5Q915.2 192.1 912.3 187.3Q909.4 182.5 909.4 175.4V111.1H930.5ZM899.8 130.2H948.9V144.2H899.8ZM1006.9 158.5Q1006.9 152.2 1003.5 148.6Q1000.1 145 994.2 145Q987.4 145 983.4 149.8Q979.5 154.6 979.5 162H974.3Q974.3 150 977.8 142.1Q981.3 134.1 987.7 130.2Q994.1 126.2 1002.9 126.2Q1010.6 126.2 1016.2 129.4Q1021.9 132.7 1025 138.6Q1028.1 144.5 1028.1 152.6V196H1006.9ZM958.3 101H979.5V196H958.3Z"/></svg></div>
+<div id="step-caption" class="step-caption">Growth leads</div>
+</div>
+<div id="hero-copy" class="hero-copy">
+<span class="eyebrow">Digital business consulting &amp; execution</span>
+<h1>Every business is different. <em>So is the path to growth.</em></h1>
+<p class="subtitle">We connect intelligence, communication, innovation and specialist execution around your business—to help you be found, be trusted and grow.</p>
+<div class="hero-actions"><a class="cta" href="../contact/index.html">Discuss your business</a><a class="secondary" href="../our-approach/index.html">Discover our approach</a></div>
+<div class="motto">Be found. &nbsp; Be trusted. &nbsp; Grow.</div>
+</div>
+<p class="intro-note" id="intro-note">A guided brand journey. The growth objective leads every discipline.</p>
+</section>
+<div class="controls">
+<p><strong>Animation prototype — not published.</strong> The green growth dot leads through the exact brand contours. Color-by-color execution resolves into the logo; the logo becomes a background while the hero message appears.</p>
+<div class="control-buttons"><button id="replay" type="button">↻ Replay sequence</button><button id="skip" type="button">Skip to hero</button></div>
+</div>
+<section class="story"><span class="eyebrow">The meaning behind the movement</span><h2>Growth leads. Every discipline contributes.</h2>
+<div class="story-grid">
+<article style="--swatch:#FFC700"><strong>Discover</strong><p>Identify the business reality, customers and opportunities.</p></article>
+<article style="--swatch:#FF4D5E"><strong>Connect</strong><p>Build attention, meaningful communication and trust.</p></article>
+<article style="--swatch:#B03BE8"><strong>Design</strong><p>Bring ideas, intelligence and technology into one strategy.</p></article>
+<article style="--swatch:#12D6A0"><strong>Grow</strong><p>Coordinate execution around measurable commercial progress.</p></article>
+</div></section>
+</main>
+<footer>Isolated working prototype · original Digi Growth SVG geometry · no external animation dependencies · main branch unchanged</footer>
+<script>
+(() => {
+  const sequence = document.getElementById('sequence');
+  const copy = document.getElementById('hero-copy');
+  const caption = document.getElementById('step-caption');
+  const dot = document.getElementById('leader-dot');
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)');
+  const startTransit = document.getElementById('transit-start');
+  const endTransit = document.getElementById('transit-finish');
+  const gold = document.getElementById('path-gold-coral');
+  const violet = document.getElementById('path-coral-violet');
+  const mint = document.getElementById('path-blue-mint');
+  const outlines = [document.getElementById('outline-d'),document.getElementById('outline-g')];
+  const colors = [gold,violet,mint];
+  const everyStroke = [...outlines,...colors];
+  const lengths = new Map(everyStroke.map(p => [p,p.getTotalLength()]));
+  let frame = 0;
+  let startTime = 0;
+  let completed = false;
+
+  const ease = t => t < .5 ? 4*t*t*t : 1-Math.pow(-2*t+2,3)/2;
+  const progress = (t,a,b) => Math.max(0,Math.min(1,(t-a)/(b-a)));
+  function showPath(path, amount) {
+    const length = lengths.get(path);
+    path.style.strokeDasharray = String(length+1);
+    path.style.strokeDashoffset = String((length+1)*(1-Math.max(0,Math.min(1,amount))));
+    path.style.opacity = amount>0 ? '1' : '0';
+  }
+  function follow(path,p) {
+    const point=path.getPointAtLength(path.getTotalLength()*Math.max(0,Math.min(1,p)));
+    dot.setAttribute('cx',point.x.toFixed(2));
+    dot.setAttribute('cy',point.y.toFixed(2));
+  }
+  function move(t) {
+    let path, p;
+    if(t<.33) {follow(startTransit,0);return;}
+    if(t<.87){path=startTransit;p=ease(progress(t,.33,.87));}
+    else if(t<1.46){path=gold;p=ease(progress(t,.87,1.46));}
+    else if(t<2.13){path=violet;p=ease(progress(t,1.46,2.13));}
+    else if(t<2.83){path=mint;p=ease(progress(t,2.13,2.83));}
+    else{path=endTransit;p=ease(progress(t,2.83,3.34));}
+    follow(path,p);
+  }
+  function render(t){
+    const v=Math.min(t,5.45);
+    // Growth leads: start with the green dot before any lines.
+    dot.style.opacity = v < 3.55 ? String(progress(v,0,.3)) : '0';
+    dot.setAttribute('r',(19+(1-progress(v,0,.35))*3).toFixed(1));
+    move(v);
+    showPath(outlines[0],ease(progress(v,.55,1.65)));
+    showPath(outlines[1],ease(progress(v,1.35,2.65)));
+    showPath(gold,ease(progress(v,.87,1.46)));
+    showPath(violet,ease(progress(v,1.46,2.13)));
+    showPath(mint,ease(progress(v,2.13,2.83)));
+    caption.style.opacity = v<3.4 ? String(Math.min(progress(v,.15,.5),1-progress(v,3.03,3.35))) : '0';
+    if(v<.87)caption.textContent='Growth sets the direction';
+    else if(v<1.46)caption.textContent='Discovery and opportunity';
+    else if(v<2.13)caption.textContent='Communication and intelligence';
+    else if(v<2.83)caption.textContent='Innovation into action';
+    else caption.textContent='The path comes together';
+    if(v>=3.4)sequence.classList.add('assembled');
+    if(v>=4.22)sequence.classList.add('backdrop');
+    if(v>=4.48){copy.classList.add('visible');document.getElementById('intro-note').style.opacity='0';}
+  }
+  function finish() {
+    cancelAnimationFrame(frame);
+    completed=true;
+    everyStroke.forEach(p=>showPath(p,1));
+    sequence.classList.add('assembled','backdrop');
+    copy.classList.add('visible');
+    caption.style.opacity='0';
+    dot.style.opacity='0';
+    document.getElementById('intro-note').style.opacity='0';
+  }
+  function tick(timestamp){
+    if(!startTime)startTime=timestamp;
+    let t=(timestamp-startTime)/1000;
+    render(t);
+    if(t<5.45){frame=requestAnimationFrame(tick);}
+    else completed=true;
+  }
+  function replay(){
+    cancelAnimationFrame(frame);frame=0;startTime=0;completed=false;
+    sequence.classList.remove('assembled','backdrop');
+    copy.classList.remove('visible');
+    document.getElementById('intro-note').style.opacity='1';
+    everyStroke.forEach(p=>showPath(p,0));
+    follow(startTransit,0);
+    if(reduce.matches){finish();return;}
+    frame=requestAnimationFrame(tick);
+  }
+  document.getElementById('replay').addEventListener('click',replay);
+  document.getElementById('skip').addEventListener('click',finish);
+  reduce.addEventListener?.('change',event=>{if(event.matches)finish();});
+  // Progressive enhancement: hero remains visible when JS is absent; hide it only after startup succeeds.
+  if(reduce.matches)finish(); else replay();
+})();
+</script>
+</body>
+</html>
