@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Digi Growth — Original Animated Icon System · Design Lab</title>
+<style>
+@font-face{font-family:Alexandria;src:url("../../assets/fonts/alexandria-latin.woff2") format("woff2");font-display:swap}
+:root{--navy:#0B1545;--yellow:#FFC700;--coral:#FF4D5E;--purple:#B03BE8;--blue:#0066FF;--green:#12D6A0}
+*{box-sizing:border-box}body{margin:0;background:#fff;color:var(--navy);font-family:Alexandria,system-ui,sans-serif}
+a{color:inherit}.shell{max-width:1280px;margin:auto;padding-inline:clamp(18px,5vw,60px)}
+.header{border-bottom:1px solid #e8edf5;background:#fff;padding:20px 0}.header .shell{display:flex;gap:20px;justify-content:space-between;align-items:center}
+.header img{width:170px;max-width:42vw}.header .note{font-size:11px;letter-spacing:.14em;color:#64718b;font-weight:700}
+.intro{padding-top:clamp(68px,9vw,105px);padding-bottom:55px;background:radial-gradient(ellipse at 70% 50%,#eef2ff,#fff 72%)}
+.eyebrow{font-size:11px;font-weight:750;letter-spacing:.18em;text-transform:uppercase;color:#6b7894}
+h1{font-size:clamp(42px,6vw,76px);line-height:1.07;letter-spacing:-.056em;max-width:13em;margin:19px 0 24px;font-weight:700}
+h1 span{background:linear-gradient(100deg,#ff4d5e,#b03be8,#0066ff);background-clip:text;color:transparent}
+.intro p{font-size:clamp(16px,1.7vw,20px);color:#4c5877;line-height:1.75;max-width:730px}
+.legend{display:flex;gap:14px;flex-wrap:wrap;align-items:center;margin-top:32px;font-size:12px;color:#526080}.legend span{display:inline-flex;align-items:center;gap:7px}.legend i{width:9px;height:9px;border-radius:100%;display:inline-block}
+.section{padding-block:clamp(60px,8vw,100px)}
+.section-heading{display:flex;align-items:end;justify-content:space-between;gap:24px;margin-bottom:31px}
+h2{font-size:clamp(27px,3.5vw,44px);letter-spacing:-.045em;line-height:1.16;margin:0}
+.section-heading p{font-size:14px;color:#6b7894;margin:0;max-width:28em;line-height:1.65}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.card{min-width:0;min-height:252px;border:1px solid #e6eaf3;border-radius:27px;background:linear-gradient(145deg,#fff,#f8faff);padding:29px 22px;display:flex;flex-direction:column;align-items:start;justify-content:space-between;transition:transform .5s cubic-bezier(.16,1,.3,1),box-shadow .4s,background .4s}
+.card.feature{background:var(--wash,#f6f8fc);border-color:transparent}
+.card:hover{transform:translateY(-6px);box-shadow:0 22px 55px #0b154516}
+.card svg{width:110px;height:110px;display:block;overflow:visible;transform-origin:center;transition:transform .6s cubic-bezier(.16,1,.3,1)}
+.card h3{font-size:clamp(16px,1.65vw,20px);line-height:1.35;letter-spacing:-.025em;margin:21px 0 0}
+.card p{font-size:12px;color:#67718b;line-height:1.6;margin:8px 0 0}
+.card svg .dg-icon-main{transition:transform .5s}.card svg .dg-icon-accent{transform-origin:center;transition:transform .5s}.card svg .dg-icon-growth{transform-box:fill-box;transform-origin:center;transition:transform .5s}
+.card:hover .dg-icon-growth{transform:scale(1.3)}.card:hover svg{transform:translateY(-3px)}
+.card.is-playing .dg-icon-main{animation:iconIn .75s cubic-bezier(.16,1,.3,1) both}
+.card.is-playing .dg-icon-accent{animation:accentIn .65s .18s cubic-bezier(.16,1,.3,1) both}
+.card.is-playing .dg-icon-growth{animation:dotIn .65s .48s cubic-bezier(.16,1,.3,1) both}
+@keyframes iconIn{from{opacity:0;transform:translateY(7px) scale(.94)}to{opacity:1;transform:none}}
+@keyframes accentIn{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:none}}
+@keyframes dotIn{0%{opacity:0;transform:scale(0)}70%{opacity:1;transform:scale(1.12)}100%{opacity:1;transform:scale(1)}}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:34px}
+button,.link{border:1px solid #d8dfed;border-radius:100px;padding:12px 22px;background:white;color:var(--navy);font:650 13px Alexandria,system-ui,sans-serif;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;min-height:46px}
+button.primary{background:var(--blue);color:white;border-color:var(--blue)}
+button:hover,.link:hover{box-shadow:0 10px 24px #0b154515}
+.annotation{padding:22px 24px;border-radius:20px;background:#f5f7fc;color:#56627e;font-size:13px;line-height:1.75;margin-top:38px}
+.footer{padding:38px 0;border-top:1px solid #e6eaf3;color:#68748b;font-size:12px;line-height:1.8}
+@media(max-width:960px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}.section-heading{align-items:start;flex-direction:column}}
+@media(max-width:650px){.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.card{padding:22px 14px;min-height:219px;border-radius:19px}.card svg{width:88px;height:88px}.card h3{font-size:15px}.header .note{font-size:9px}}
+@media(max-width:360px){.grid{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.card.is-playing svg *{opacity:1!important;transform:none!important}}
+:focus-visible{outline:3px solid #0066ff;outline-offset:4px}
+</style>
+</head>
+<body>
+<header class="header"><div class="shell"><a href="../../index.html"><img src="../../assets/logo/logo.svg" alt="Digi Growth original logo"></a><div class="note">ORIGINAL ICON STUDIO / LAB COPY</div></div></header>
+<main>
+<section class="intro"><div class="shell">
+<div class="eyebrow">A connected visual language, not a replacement logo</div>
+<h1>One identity.<br><span>Sixteen original symbols.</span></h1>
+<p>Designed around the exact Digi Growth brand palette and its characteristic curved, rounded paths. Each icon tells a different business story. The small green dot represents the growth objective guiding every discipline.</p>
+<div class="legend"><span><i style="background:#0B1545"></i>Trust</span><span><i style="background:#FFC700"></i>Intelligence</span><span><i style="background:#FF4D5E"></i>Communication</span><span><i style="background:#B03BE8"></i>Innovation</span><span><i style="background:#0066FF"></i>Execution</span><span><i style="background:#12D6A0"></i>Growth</span></div>
+<div class="actions"><button class="primary" id="replay" type="button">↻ Replay all icons</button><a class="link" href="../../expertise/index.html">View icons inside the expertise page</a></div>
+</div></section>
+<section class="section"><div class="shell"><div class="section-heading"><h2>The four disciplines</h2><p>Shared shape language; one color emphasis for each interconnected competency.</p></div><div class="grid" id="pillars"></div></div></section>
+<section class="section" style="background:#fafbfe"><div class="shell"><div class="section-heading"><h2>The twelve specialities</h2><p>A family of scalable, accessible SVG symbols. Carefully layered for motion without becoming decorative distractions.</p></div><div class="grid" id="services"></div><div class="annotation"><strong>Design reference:</strong> Apple WWDC23's “Create animated symbols” covers animation presets, custom-symbol construction and component-based motion. This gallery applies those general principles to new Digi Growth artwork; it does not contain Apple SF Symbols, Apple logo assets or third-party icon libraries. Motion is opt-in/replayable, and reduced-motion settings are respected.</div></div></section>
+</main><footer class="footer"><div class="shell">Digi Growth design laboratory · review-only · the live site and original logo files remain unchanged.</div></footer>
+<script src="../dg-icons.js"></script>
+<script>
+(()=>{
+  const app=window.DigiGrowthIcons;if(!app)return;
+  const groups=[
+    {id:'pillars',names:['intelligence','communication','innovation','growth']},
+    {id:'services',names:['audits','research','strategy','marketing','branding','media','ai','technology','analytics','sales','international','training']}
+  ];
+  const washes={intelligence:'#fff5d5',communication:'#fff0f0',innovation:'#f0e8ff',growth:'#def8ef'};
+  for(const g of groups){
+    const host=document.getElementById(g.id);
+    for(const name of g.names){
+      const article=document.createElement('article');article.className='card'+(washes[name]?' feature':'');
+      if(washes[name])article.style.setProperty('--wash',washes[name]);
+      const icon=app.svg(name);
+      const heading=document.createElement('h3');heading.textContent=app.labels[name];
+      article.append(icon,heading);host.append(article);
+    }
+  }
+  function play(){
+    if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+    const cards=document.querySelectorAll('.card');
+    cards.forEach(el=>el.classList.remove('is-playing'));
+    void document.body.offsetWidth;
+    cards.forEach(el=>el.classList.add('is-playing'));
+  }
+  document.getElementById('replay').addEventListener('click',play);
+  play();
+})();
+</script>
+</body></html>
