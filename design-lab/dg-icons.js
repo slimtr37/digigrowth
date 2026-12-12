@@ -63,7 +63,7 @@
       if(!a.querySelector('h3'))return;
       const key=resolve(a.getAttribute('href'));
       const group={research:'intelligence',branding:'communication',ai:'innovation',sales:'growth'}[key];
-      if(group && a.parentElement?.classList.contains('hm-pillar-grid'))appendIcon(a,group);
+      if(group && a.parentElement?.classList.contains('hm-tiles'))appendIcon(a,group);
     });
     // Expertise directory: twelve service icons, plus the four discipline emblems.
     const groups=document.querySelectorAll('main .groups > div');
