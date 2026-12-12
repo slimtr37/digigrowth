@@ -139,3 +139,22 @@
 @media(prefers-reduced-motion:reduce){
 .lab-site .dg-brand-icon,.lab-site .dg-brand-icon *{animation:none!important;transition:none!important;transform:none!important}
 }
+
+/* Reliable visible static SVG icon artwork — no dynamic JS required. */
+.lab-site img.dg-static-icon{display:block;flex:none;width:76px;height:76px;object-fit:contain;max-width:100%;transition:transform .4s cubic-bezier(.16,1,.3,1),filter .4s}
+.lab-site .hm-tiles>a>img.dg-static-icon{width:108px;height:108px;margin-bottom:clamp(16px,2vw,28px);filter:drop-shadow(0 10px 12px rgba(11,21,69,.10))}
+.lab-site .hm-tiles>a:hover>img.dg-static-icon,.lab-site .hm-tiles>a:focus-visible>img.dg-static-icon{transform:translateY(-5px) scale(1.04)}
+.lab-site .groups>div>h3>img.dg-static-icon{width:72px;height:72px;margin-bottom:17px}
+.lab-site .groups li a>img.dg-static-icon{width:40px;height:40px;grid-row:1/span 2;grid-column:1;align-self:center}
+.lab-site .groups li a:has(>img.dg-static-icon){display:grid;grid-template-columns:42px minmax(0,1fr);column-gap:14px;align-items:center}
+.lab-site .groups li a:has(>img.dg-static-icon)>b{grid-column:2;grid-row:1;align-self:end}
+.lab-site .groups li a:has(>img.dg-static-icon)>span{grid-column:2;grid-row:2;align-self:start}
+.lab-site .groups li a:hover>img.dg-static-icon,.lab-site .groups li a:focus-visible>img.dg-static-icon{transform:translateY(-3px)}
+.lab-site main .top:not(.nav) .wrap>img.dg-service-icon{width:84px;height:84px;margin:0 0 24px}
+.lab-site main .top:not(.nav) .wrap>img.dg-service-icon:hover{transform:translateY(-3px)}
+@media(max-width:700px){
+.lab-site .hm-tiles>a>img.dg-static-icon{width:82px;height:82px}
+.lab-site .groups li a>img.dg-static-icon{width:36px;height:36px}
+.lab-site .groups li a:has(>img.dg-static-icon){grid-template-columns:38px minmax(0,1fr)}
+}
+@media(prefers-reduced-motion:reduce){.lab-site img.dg-static-icon{transition:none!important;transform:none!important}}
