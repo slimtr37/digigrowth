@@ -16,6 +16,8 @@
     rest: 5.35, end: 6.5
   };
 
+  const RTL = root.dir==='rtl', dir = RTL?-1:1;   // Arabic is written right to left; the logo itself never flips
+
   /* ---------- motion maths ---------- */
   const clamp = (x,a=0,b=1) => Math.max(a,Math.min(b,x)), mix = (a,b,p) => a+(b-a)*p;
   const span = (t,a,b) => clamp((t-a)/(b-a));
@@ -65,11 +67,13 @@
     const dotHome={x:C.x+(256-529.5)*lock,y:C.y+(56-153)*lock};
     const end={x:s.x+s.w/2,y:s.y+s.h/2,r:s.w/2};
     // one continuous route: off the logo, then along every line of the sentence in reading order
-    const reach=Math.min(W*.13,170), first={x:rows[0].l-end.r*1.5,y:end.y-(lines-1)*lineH};
-    let d=`M${dotHome.x} ${dotHome.y}C${dotHome.x-reach*.5} ${dotHome.y-reach*.75} ${Math.max(first.x-reach*1.5,-reach*.35)} ${first.y} ${first.x} ${first.y}`;
-    rows.forEach((row,i)=>{ const y=end.y-(lines-1-i)*lineH, x0=row.l-end.r*1.5;
-      if(i){ const px=rows[i-1].r+end.r, py=y-lineH; d+=`C${px+lineH*.9} ${py} ${x0-lineH*.9} ${y} ${x0} ${y}`; }
-      row.from=mk(d).getTotalLength(); d+=`L${i===lines-1?end.x:row.r+end.r} ${y}`; row.to=mk(d).getTotalLength(); });
+    const reach=Math.min(W*.13,170), open=row=>RTL?row.r+end.r*1.5:row.l-end.r*1.5, close=row=>RTL?row.l-end.r:row.r+end.r;
+    const first={x:open(rows[0]),y:end.y-(lines-1)*lineH};
+    const bend=RTL?Math.min(first.x+reach*1.5,W+reach*.35):Math.max(first.x-reach*1.5,-reach*.35);
+    let d=`M${dotHome.x} ${dotHome.y}C${dotHome.x-dir*reach*.5} ${dotHome.y-reach*.75} ${bend} ${first.y} ${first.x} ${first.y}`;
+    rows.forEach((row,i)=>{ const y=end.y-(lines-1-i)*lineH, x0=open(row);
+      if(i) d+=`C${close(rows[i-1])+dir*lineH*.9} ${y-lineH} ${x0-dir*lineH*.9} ${y} ${x0} ${y}`;
+      row.from=mk(d).getTotalLength(); d+=`L${i===lines-1?end.x:close(row)} ${y}`; row.to=mk(d).getTotalLength(); });
     const turn=mk(d);
     L={W,H,C,mark,lock,nav:n,e,lineH,rows,end,turn,turnLen:turn.getTotalLength()};
   }
@@ -140,8 +144,8 @@
       const rows=L.rows.map((row,i)=>{ const end=i===L.rows.length-1;
         if(run<=row.from) return 'linear-gradient(transparent,transparent)';
         if(run>=row.to+(end?1e6:f)) return 'linear-gradient(#000,#000)';
-        const x=row.l-L.e.x+(run-row.from)-L.end.r*2.4, soft=end?Math.min(f,(row.to-run)*.4+1):f;
-        return `linear-gradient(90deg,#000 ${x-soft}px,transparent ${x}px)`; });
+        const x=(RTL?L.e.x+L.e.w-row.r:row.l-L.e.x)+(run-row.from)-L.end.r*2.4, soft=end?Math.min(f,(row.to-run)*.4+1):f;
+        return `linear-gradient(${RTL?270:90}deg,#000 ${x-soft}px,transparent ${x}px)`; });
       em.style.maskImage=em.style.webkitMaskImage=rows.join(',');
       em.style.maskRepeat=em.style.webkitMaskRepeat='no-repeat';
       em.style.maskSize=em.style.webkitMaskSize=rows.map((_,i)=>`100% ${i===rows.length-1?L.lineH*1.3:L.lineH}px`).join(',');
@@ -178,5 +182,5 @@
   // the page head decides whether the intro should run; otherwise only the background light is placed
   const begin=()=>{ try{ root.classList.contains('gh-run')&&scrollY<40?play():finish(); }catch(err){ root.classList.remove('gh-run','gh-ready'); copy.inert=header.inert=false; console.error(err); } };
   // measure with the real typeface, but never keep anyone waiting for it
-  Promise.race([Promise.all([document.fonts.load('650 40px Alexandria'),nav.decode().catch(()=>{})]),new Promise(r=>setTimeout(r,900))]).then(begin,begin);
+  Promise.race([Promise.all([document.fonts.load('650 40px Alexandria',copy.textContent),nav.decode().catch(()=>{})]),new Promise(r=>setTimeout(r,900))]).then(begin,begin);
 })();

@@ -7,10 +7,10 @@
 .gh-calm i{font-style:normal;display:inline-block}
 .gh h1 em{font-style:normal;padding-bottom:.14em;color:transparent;background:linear-gradient(90deg,#FF4D5E 8%,#B03BE8 48%,#0066FF 88%);-webkit-background-clip:text;background-clip:text}
 .gh-last{white-space:nowrap}
-.gh-stop{display:inline-block;width:.18em;height:.18em;border-radius:50%;background:#12D6A0;margin-left:.085em}
+.gh-stop{display:inline-block;width:.18em;height:.18em;border-radius:50%;background:#12D6A0;margin-inline-start:.085em}
 .gh-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 .gh-lede{font-size:clamp(17px,1.45vw,20px);line-height:1.65;color:var(--soft);max-width:37em;margin:20px auto 32px;text-wrap:balance}
-.gh .dg-actions{justify-content:center}
+.gh .dg-actions{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:center}.gh .dg-actions .btn{min-height:52px}
 .gh-micro{font-size:14px;color:#526181;margin-top:26px}
 .gh-light,.gh-stage{position:absolute;left:0;width:100%;max-width:none;pointer-events:none;overflow:visible}
 .gh-light{top:calc(-1*var(--nav));height:calc(100% + var(--nav));z-index:-1;filter:blur(44px);opacity:0}
@@ -26,3 +26,11 @@
 @media(max-width:690px){.gh{--nav:61px;padding-block:36px 48px}.gh-light{filter:blur(30px)}}
 /* The header was wider than a phone screen, which pushed the menu button out of reach. The hero repeats the same button. */
 @media(max-width:480px){.dg-v2 .nav .logo img{height:32px}.dg-v2 .nav .btn{display:none}}
+/* Arabic: joined letters need no tightening and more line height; the colours run in reading order */
+[lang=ar] .gh{--nav:56px}
+[lang=ar] .gh h1{font-size:clamp(35px,5.6vw,84px);letter-spacing:0;line-height:1.36}
+[lang=ar] .gh h1 em{background-image:linear-gradient(270deg,#FF4D5E 8%,#B03BE8 48%,#0066FF 88%)}
+[lang=ar] .gh-lede{line-height:1.85}
+@media(max-width:690px){[lang=ar] .gh .dg-actions .btn{width:100%}}
+/* The next Arabic section is white, so the glow fades out instead of being cut */
+[lang=ar] .gh-light{-webkit-mask-image:linear-gradient(#000 62%,transparent 98%);mask-image:linear-gradient(#000 62%,transparent 98%)}
