@@ -25,12 +25,12 @@ h2{font-size:clamp(27px,3.5vw,44px);letter-spacing:-.045em;line-height:1.16;marg
 .card{min-width:0;min-height:252px;border:1px solid #e6eaf3;border-radius:27px;background:linear-gradient(145deg,#fff,#f8faff);padding:29px 22px;display:flex;flex-direction:column;align-items:start;justify-content:space-between;transition:transform .5s cubic-bezier(.16,1,.3,1),box-shadow .4s,background .4s}
 .card.feature{background:var(--wash,#f6f8fc);border-color:transparent}
 .card:hover{transform:translateY(-6px);box-shadow:0 22px 55px #0b154516}
-.card svg{width:110px;height:110px;display:block;overflow:visible;transform-origin:center;transition:transform .6s cubic-bezier(.16,1,.3,1)}
+.card svg,.card img{width:110px;height:110px;display:block;overflow:visible;transform-origin:center;transition:transform .6s cubic-bezier(.16,1,.3,1)}
 .card h3{font-size:clamp(16px,1.65vw,20px);line-height:1.35;letter-spacing:-.025em;margin:21px 0 0}
 .card p{font-size:12px;color:#67718b;line-height:1.6;margin:8px 0 0}
 .card svg .dg-icon-main{transition:transform .5s}.card svg .dg-icon-accent{transform-origin:center;transition:transform .5s}.card svg .dg-icon-growth{transform-box:fill-box;transform-origin:center;transition:transform .5s}
-.card:hover .dg-icon-growth{transform:scale(1.3)}.card:hover svg{transform:translateY(-3px)}
-.card.is-playing .dg-icon-main{animation:iconIn .75s cubic-bezier(.16,1,.3,1) both}
+.card:hover .dg-icon-growth{transform:scale(1.3)}.card:hover svg,.card:hover img{transform:translateY(-3px)}
+.card.is-playing img{animation:iconIn .8s cubic-bezier(.16,1,.3,1) both}.card.is-playing .dg-icon-main{animation:iconIn .75s cubic-bezier(.16,1,.3,1) both}
 .card.is-playing .dg-icon-accent{animation:accentIn .65s .18s cubic-bezier(.16,1,.3,1) both}
 .card.is-playing .dg-icon-growth{animation:dotIn .65s .48s cubic-bezier(.16,1,.3,1) both}
 @keyframes iconIn{from{opacity:0;transform:translateY(7px) scale(.94)}to{opacity:1;transform:none}}
@@ -43,7 +43,7 @@ button:hover,.link:hover{box-shadow:0 10px 24px #0b154515}
 .annotation{padding:22px 24px;border-radius:20px;background:#f5f7fc;color:#56627e;font-size:13px;line-height:1.75;margin-top:38px}
 .footer{padding:38px 0;border-top:1px solid #e6eaf3;color:#68748b;font-size:12px;line-height:1.8}
 @media(max-width:960px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}.section-heading{align-items:start;flex-direction:column}}
-@media(max-width:650px){.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.card{padding:22px 14px;min-height:219px;border-radius:19px}.card svg{width:88px;height:88px}.card h3{font-size:15px}.header .note{font-size:9px}}
+@media(max-width:650px){.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.card{padding:22px 14px;min-height:219px;border-radius:19px}.card svg,.card img{width:88px;height:88px}.card h3{font-size:15px}.header .note{font-size:9px}}
 @media(max-width:360px){.grid{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.card.is-playing svg *{opacity:1!important;transform:none!important}}
 :focus-visible{outline:3px solid #0066ff;outline-offset:4px}
@@ -59,37 +59,36 @@ button:hover,.link:hover{box-shadow:0 10px 24px #0b154515}
 <div class="legend"><span><i style="background:#0B1545"></i>Trust</span><span><i style="background:#FFC700"></i>Intelligence</span><span><i style="background:#FF4D5E"></i>Communication</span><span><i style="background:#B03BE8"></i>Innovation</span><span><i style="background:#0066FF"></i>Execution</span><span><i style="background:#12D6A0"></i>Growth</span></div>
 <div class="actions"><button class="primary" id="replay" type="button">↻ Replay all icons</button><a class="link" href="../../expertise/index.html">View icons inside the expertise page</a></div>
 </div></section>
-<section class="section"><div class="shell"><div class="section-heading"><h2>The four disciplines</h2><p>Shared shape language; one color emphasis for each interconnected competency.</p></div><div class="grid" id="pillars"></div></div></section>
-<section class="section" style="background:#fafbfe"><div class="shell"><div class="section-heading"><h2>The twelve specialities</h2><p>A family of scalable, accessible SVG symbols. Carefully layered for motion without becoming decorative distractions.</p></div><div class="grid" id="services"></div><div class="annotation"><strong>Design reference:</strong> Apple WWDC23's “Create animated symbols” covers animation presets, custom-symbol construction and component-based motion. This gallery applies those general principles to new Digi Growth artwork; it does not contain Apple SF Symbols, Apple logo assets or third-party icon libraries. Motion is opt-in/replayable, and reduced-motion settings are respected.</div></div></section>
+<section class="section"><div class="shell"><div class="section-heading"><h2>The four disciplines</h2><p>Shared shape language; one color emphasis for each interconnected competency.</p></div><div class="grid" id="pillars"><article class="card feature" style="--wash:#fff5d5"><img src="svg/intelligence.svg" alt="" width="110" height="110"><h3>Intelligence</h3></article>
+<article class="card feature" style="--wash:#fff0f0"><img src="svg/communication.svg" alt="" width="110" height="110"><h3>Communication</h3></article>
+<article class="card feature" style="--wash:#f0e8ff"><img src="svg/innovation.svg" alt="" width="110" height="110"><h3>Innovation</h3></article>
+<article class="card feature" style="--wash:#def8ef"><img src="svg/growth.svg" alt="" width="110" height="110"><h3>Growth</h3></article></div></div></section>
+<section class="section" style="background:#fafbfe"><div class="shell"><div class="section-heading"><h2>The twelve specialities</h2><p>A family of scalable, accessible SVG symbols. Carefully layered for motion without becoming decorative distractions.</p></div><div class="grid" id="services"><article class="card"><img src="svg/audits.svg" alt="" width="110" height="110"><h3>Business Audits</h3></article>
+<article class="card"><img src="svg/research.svg" alt="" width="110" height="110"><h3>Market Research</h3></article>
+<article class="card"><img src="svg/strategy.svg" alt="" width="110" height="110"><h3>Business Strategy</h3></article>
+<article class="card"><img src="svg/marketing.svg" alt="" width="110" height="110"><h3>Digital Marketing</h3></article>
+<article class="card"><img src="svg/branding.svg" alt="" width="110" height="110"><h3>Branding & Communication</h3></article>
+<article class="card"><img src="svg/media.svg" alt="" width="110" height="110"><h3>Creative Production</h3></article>
+<article class="card"><img src="svg/ai.svg" alt="" width="110" height="110"><h3>AI & Automation</h3></article>
+<article class="card"><img src="svg/technology.svg" alt="" width="110" height="110"><h3>Digital Technology</h3></article>
+<article class="card"><img src="svg/analytics.svg" alt="" width="110" height="110"><h3>Data & Analytics</h3></article>
+<article class="card"><img src="svg/sales.svg" alt="" width="110" height="110"><h3>Sales & Business Development</h3></article>
+<article class="card"><img src="svg/international.svg" alt="" width="110" height="110"><h3>International Business</h3></article>
+<article class="card"><img src="svg/training.svg" alt="" width="110" height="110"><h3>Training & Development</h3></article></div><div class="annotation"><strong>Design reference:</strong> Apple WWDC23's “Create animated symbols” covers animation presets, custom-symbol construction and component-based motion. This gallery applies those general principles to new Digi Growth artwork; it does not contain Apple SF Symbols, Apple logo assets or third-party icon libraries. Motion is opt-in/replayable, and reduced-motion settings are respected.</div></div></section>
 </main><footer class="footer"><div class="shell">Digi Growth design laboratory · review-only · the live site and original logo files remain unchanged.</div></footer>
-<script src="../dg-icons.js"></script>
+
 <script>
 (()=>{
-  const app=window.DigiGrowthIcons;if(!app)return;
-  const groups=[
-    {id:'pillars',names:['intelligence','communication','innovation','growth']},
-    {id:'services',names:['audits','research','strategy','marketing','branding','media','ai','technology','analytics','sales','international','training']}
-  ];
-  const washes={intelligence:'#fff5d5',communication:'#fff0f0',innovation:'#f0e8ff',growth:'#def8ef'};
-  for(const g of groups){
-    const host=document.getElementById(g.id);
-    for(const name of g.names){
-      const article=document.createElement('article');article.className='card'+(washes[name]?' feature':'');
-      if(washes[name])article.style.setProperty('--wash',washes[name]);
-      const icon=app.svg(name);
-      const heading=document.createElement('h3');heading.textContent=app.labels[name];
-      article.append(icon,heading);host.append(article);
-    }
-  }
-  function play(){
-    if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
-    const cards=document.querySelectorAll('.card');
-    cards.forEach(el=>el.classList.remove('is-playing'));
-    void document.body.offsetWidth;
-    cards.forEach(el=>el.classList.add('is-playing'));
-  }
-  document.getElementById('replay').addEventListener('click',play);
-  play();
+ const replay=document.getElementById('replay');
+ function play(){
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  const cards=document.querySelectorAll('.card');
+  cards.forEach(el=>el.classList.remove('is-playing'));
+  void document.body.offsetWidth;
+  cards.forEach(el=>el.classList.add('is-playing'));
+ }
+ replay.addEventListener('click',play);
+ play();
 })();
 </script>
 </body></html>
