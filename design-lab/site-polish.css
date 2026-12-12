@@ -158,3 +158,10 @@
 .lab-site .groups li a:has(>img.dg-static-icon){grid-template-columns:38px minmax(0,1fr)}
 }
 @media(prefers-reduced-motion:reduce){.lab-site img.dg-static-icon{transition:none!important;transform:none!important}}
+
+/* Arabic home uses hm-group components instead of English linked tiles. */
+.lab-site .hm-group>img.dg-static-icon{display:block;width:102px;height:102px;margin-bottom:22px;filter:drop-shadow(0 10px 12px #0b154514)}
+.lab-site .hm-group:hover>img.dg-static-icon{transform:translateY(-4px)}
+/* Contact pages have a split talk section rather than a top page banner. */
+.lab-site main .talk .wrap>div>img.dg-service-icon{width:84px;height:84px;margin-bottom:22px}
+@media(max-width:700px){.lab-site .hm-group>img.dg-static-icon{width:84px;height:84px}}
