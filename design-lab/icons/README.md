@@ -16,7 +16,7 @@ Created in the independent `digigrowth-design-lab` branch. The production `main`
 - Full expertise page with icon integrations: `expertise/index.html`
 - Homepage four disciplines: `index.html` section below the hero
 - Arabic directory: `ar/expertise/index.html`
-- Reusable icon components: `design-lab/dg-icons.js`
+- Reusable icon components: `design-lab/dg-icons.js` (reference source); SVG assets: `design-lab/icons/svg/*.svg`
 - Shared styling and motion: `design-lab/site-polish.css` / `site-polish.js`
 
 For a dependable local preview, download the entire `digigrowth-design-lab` branch as a ZIP, extract, then open `design-lab/icons/index.html` in your browser. Relative script/style paths work in a project checkout.
@@ -41,3 +41,7 @@ The existing Digi Growth logo colors and geometry were verified against:
 ## QA status
 
 JavaScript syntax and source integration were inspected. Full visual/browser/device QA is **not complete** because the current environment could not retrieve the GitHub working branch for headless browser rendering. Do not merge/publish without review.
+
+## Reliability update
+
+Following feedback that icons did not render in the preview, the entire copy was updated so that **all 38 pages contain actual static `<img>` references**, and the icon gallery's 16 cards are in HTML at initial paint. The prior dynamic icon loader was removed. A browser preview provider may cache earlier branch versions; prefer an exact commit URL or download the project zip.
