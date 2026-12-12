@@ -48,7 +48,7 @@
   function svg(name){
     if(!symbols[name])return null;
     const wrap=document.createElement('span');
-    wrap.innerHTML='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 80" class="dg-brand-icon" role="img" aria-label="'+labels[name]+' icon">'+symbols[name]+'</svg>';
+    wrap.innerHTML='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 80" class="dg-brand-icon" aria-hidden="true" focusable="false">'+symbols[name]+'</svg>';
     return wrap.firstElementChild;
   }
   function appendIcon(host,name,position='prepend'){
