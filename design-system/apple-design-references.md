@@ -37,3 +37,11 @@ These HIG topic pages currently require JavaScript in the available research rea
 
 ## Originality boundaries
 Do not lift Apple code, logos, designs, screenshots, product imagery, motion clips or brand-specific UI. We reuse general learnings about clarity, continuity, responsiveness and accessibility to build a **distinctly Digi Growth** experience.
+
+## Added reference: component-based animated symbols (WWDC23)
+
+**Create animated symbols** — https://developer.apple.com/la/videos/play/wwdc2023/10257/
+
+Apple's official session covers previewing animations (1:51), animating custom symbols (4:25), symbol components (7:59), and compatibility (14:50). The transferrable learning is to build icons from coherent components rather than animating an entire image indiscriminately. Apple illustrates SF Symbols on Apple platforms; the Digi Growth implementation is an independent web SVG system with custom illustrations, brand-colored accent strokes, and a discrete green growth component. The original brand SVG files are preserved.
+
+Lab implementation: `design-lab/dg-icons.js`, `design-lab/site-polish.css` and `design-lab/icons/index.html`. No Apple glyphs or visual assets are copied.
