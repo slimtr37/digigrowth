@@ -1,0 +1,28 @@
+/* Homepage hero: the growth dot draws the logo, the logo docks in the header, the dot writes the headline. Motion lives in hero.js */
+.gh{--nav:71px;position:relative;isolation:isolate;overflow:hidden;background:#fff;min-height:clamp(600px,calc(100svh - var(--nav)),980px);display:grid;place-items:center;padding:48px var(--gut) 72px;text-align:center}
+.gh-copy{width:100%;min-width:0}
+.gh-intro{color:#56648d;font-size:clamp(14px,1.15vw,16px);font-weight:500;margin-bottom:22px}
+.gh h1{font-size:clamp(34px,5.75vw,88px);line-height:1.12;letter-spacing:-.048em}
+.gh-calm,.gh h1 em{display:block}
+.gh-calm i{font-style:normal;display:inline-block}
+.gh h1 em{font-style:normal;padding-bottom:.14em;color:transparent;background:linear-gradient(90deg,#FF4D5E 8%,#B03BE8 48%,#0066FF 88%);-webkit-background-clip:text;background-clip:text}
+.gh-last{white-space:nowrap}
+.gh-stop{display:inline-block;width:.18em;height:.18em;border-radius:50%;background:#12D6A0;margin-left:.085em}
+.gh-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.gh-lede{font-size:clamp(17px,1.45vw,20px);line-height:1.65;color:var(--soft);max-width:37em;margin:20px auto 32px;text-wrap:balance}
+.gh .dg-actions{justify-content:center}
+.gh-micro{font-size:14px;color:#526181;margin-top:26px}
+.gh-light,.gh-stage{position:absolute;left:0;width:100%;max-width:none;pointer-events:none;overflow:visible}
+.gh-light{top:calc(-1*var(--nav));height:calc(100% + var(--nav));z-index:-1;filter:blur(44px);opacity:0}
+.gh-stage{top:0;height:100svh;z-index:11;display:none}
+.gh-line{fill:none;stroke-width:34;stroke-linecap:round}
+.gh-navy{stroke:#0B1545}
+/* Only while the intro runs (class set in the page head). Without JavaScript none of this applies. */
+.gh-run .gh-stage{display:block}
+.gh-run .dg-v2 .nav{border-color:transparent}
+.gh-run .nav .logo img,.gh-run .nav .links,.gh-run .nav .lang,.gh-run .nav .btn,.gh-run .nav .menu,.gh-run .gh-intro,.gh-run .gh h1,.gh-run .gh-lede,.gh-run .gh .dg-actions,.gh-run .gh-micro{opacity:0}
+.gh-run.gh-ready .gh h1{opacity:1}
+.gh-run.gh-ready .gh-stop{visibility:hidden}
+@media(max-width:690px){.gh{--nav:61px;padding-block:36px 48px}.gh-light{filter:blur(30px)}}
+/* The header was wider than a phone screen, which pushed the menu button out of reach. The hero repeats the same button. */
+@media(max-width:480px){.dg-v2 .nav .logo img{height:32px}.dg-v2 .nav .btn{display:none}}
