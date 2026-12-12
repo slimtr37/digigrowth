@@ -1,0 +1,104 @@
+/* Digi Growth Design Lab — Page & Section Experience, not hero changes.
+   Adapted from Apple's principles of content hierarchy, layout adaptability,
+   continuity and accessibility. Original Digi Growth components / colors.
+   Scope: .lab-site, excludes homepage .gh hero and its animation. */
+
+.lab-site{--lab-ease:cubic-bezier(.16,1,.3,1);--lab-ink:#101735;--lab-muted:#56617c;--lab-white:#fff;--lab-outline:#e3e8f2;--lab-soft:#f5f7fb;--lab-radius:26px;--lab-space:clamp(72px,8.5vw,136px);--lab-shadow:0 24px 70px rgba(13,24,63,.09)}
+.lab-site :is(.hm,.pad,.what,.how,.same,.ask,.end,.gain,.ways,.faq,.team,.said,.lead,.client,.work,.air,.talk,.flow,.path,.more,.seven,.assess,.next){scroll-margin-top:100px}
+.lab-site :is(.pad,.what,.how,.same,.ask,.end,.gain,.ways,.faq,.team,.said,.lead,.client,.work,.air,.talk,.more,.seven,.assess,.next){padding-block:var(--lab-space)}
+.lab-site :is(.pad,.what,.how,.same,.ask,.end,.gain,.ways,.faq,.team,.said,.lead,.client,.work,.air,.talk,.more,.seven,.assess,.next) :is(h2,h3){letter-spacing:-.046em;text-wrap:balance}
+[lang="ar"] .lab-site :is(.pad,.what,.how,.same,.ask,.end,.gain,.ways,.faq,.team,.said,.lead,.client,.work,.air,.talk,.more,.seven,.assess,.next) :is(h2,h3){letter-spacing:0}
+.lab-site .btn{font-weight:650;min-height:48px;transition:background .25s var(--lab-ease),border-color .25s var(--lab-ease),transform .3s var(--lab-ease),box-shadow .3s var(--lab-ease)}
+.lab-site .btn:hover{transform:translateY(-2px);box-shadow:0 10px 26px #0066ff22}
+.lab-site :is(a,button,summary){-webkit-tap-highlight-color:transparent}
+.lab-site :is(.hm,.pad,.what,.how,.same,.ask,.end,.gain,.ways,.faq,.team,.said,.lead,.client,.work,.air,.talk) :is(p,li){text-wrap:pretty}
+.lab-site .top:not(.nav){position:relative;overflow:hidden;padding-block:clamp(88px,10.5vw,157px);isolation:isolate}
+.lab-site .top:not(.nav):after{content:"";position:absolute;inset:auto -7% -250px auto;width:min(700px,65vw);height:450px;border-radius:50%;background:radial-gradient(ellipse,#fff6,transparent 71%);pointer-events:none;z-index:-1}
+.lab-site .top:not(.nav) h1{max-width:15em;letter-spacing:-.058em;line-height:1.09;font-size:clamp(43px,5.5vw,78px)}
+.lab-site .top:not(.nav) p{max-width:45em;font-size:clamp(17px,1.65vw,21px);line-height:1.7;margin-top:23px}
+[lang="ar"] .lab-site .top:not(.nav) h1{letter-spacing:0;line-height:1.3}
+/* Section typography: editorial and spacious, not overscaled. */
+.lab-site .hm{--r:32px;--gap:22px;padding-block:var(--lab-space)}
+.lab-site .hm .hm-head{gap:21px;margin-bottom:clamp(35px,5vw,65px)}
+.lab-site .hm h2{font-weight:670;font-size:clamp(37px,4.8vw,69px);line-height:1.12;letter-spacing:-.052em}
+.lab-site .hm h3{letter-spacing:-.04em}
+.lab-site .hm .hm-lead{font-size:clamp(17px,1.5vw,21px);max-width:44em;line-height:1.74;color:var(--lab-muted)}
+.lab-site .hm-promise .hm-big{font-size:clamp(51px,8vw,108px);letter-spacing:-.065em;line-height:1.06}
+.lab-site .hm-promise{gap:54px}
+.lab-site .hm-night{background:#0D1438}
+.lab-site .hm-mist{background:#f4f6fb}
+/* Home experience: swipe gallery gains premium physical depth. */
+.lab-site .hm-rail{gap:20px;padding-block:12px 30px;scroll-snap-type:x mandatory}
+.lab-site .hm-rail article{border-radius:30px;min-height:445px;padding:clamp(25px,2.9vw,41px);transition:transform .45s var(--lab-ease),box-shadow .45s var(--lab-ease);box-shadow:0 8px 25px #111a3010}
+@media(hover:hover){.lab-site .hm-rail article:hover{transform:translateY(-7px);box-shadow:var(--lab-shadow)}}
+.lab-site .hm-arrows button{background:#edf1f8;width:50px;height:50px;transition:transform .2s,background .25s}
+.lab-site .hm-arrows button:hover{transform:scale(1.045);background:#dee6f5}
+.lab-site .hm-hotels{gap:clamp(40px,7vw,110px)}
+.lab-site .hm :is(.hm-card,.hm-panel,.hm-frame){border-radius:var(--lab-radius)}
+.lab-site .hm :is(a,button){transition-timing-function:var(--lab-ease)}
+/* Text-led page content and collapsible information. */
+.lab-site :is(.what,.groups,.rows,.views,.steps,.faq,.flow,.path){--lab-rule:#dce3ef}
+.lab-site .groups{gap:clamp(22px,3vw,42px)}
+.lab-site .groups>div{border-radius:28px;padding:clamp(26px,3.4vw,42px);background:#f6f8fc;border:1px solid #ecf0f6;transition:box-shadow .4s var(--lab-ease),transform .4s var(--lab-ease)}
+.lab-site .groups>div:hover{box-shadow:var(--lab-shadow);transform:translateY(-3px)}
+.lab-site .groups h3{font-size:clamp(24px,2.4vw,33px);margin-bottom:25px;line-height:1.22}
+.lab-site .groups li{border-color:var(--lab-outline)}
+.lab-site .groups li a{transition:color .2s,transform .3s var(--lab-ease)}
+.lab-site .groups li a:hover{color:var(--blue)}
+.lab-site :is(.rows,.views,.steps) li{border-color:var(--lab-outline)}
+.lab-site .rows li{transition:background .3s var(--lab-ease),padding .3s var(--lab-ease)}
+.lab-site .rows li:hover{background:#f6f8fc}
+.lab-site .steps{counter-reset:labstep}
+.lab-site .steps li{border-top-color:#dce3ee;transition:background .3s var(--lab-ease)}
+.lab-site .steps li:hover{background:#f8faff}
+.lab-site .steps :is(h2,h3){font-weight:650}
+.lab-site .out{border-radius:13px}
+.lab-site .faq details{border-color:var(--lab-outline);transition:background .3s}
+.lab-site .faq details[open]{background:#f5f8fd}
+.lab-site .faq summary{padding-inline:15px;font-weight:650}
+.lab-site .faq details p{padding-inline:15px}
+/* Consistent section surfaces with subtle but original imagery-free depth. */
+.lab-site :is(.duo>div,.three .tile,.reel img,.hit,.dg-proof-card,.dg-problem,.dg-pillar){border-radius:var(--lab-radius)}
+.lab-site .duo{gap:16px}
+.lab-site .duo>div{border-radius:var(--lab-radius);overflow:hidden;transition:transform .4s var(--lab-ease)}
+.lab-site .duo>div:hover{transform:translateY(-4px)}
+.lab-site .what li{border-top-color:var(--lab-outline)}
+.lab-site .what li h3{font-weight:650}
+.lab-site .what li p{color:var(--lab-muted);line-height:1.72}
+.lab-site .ways .wrap>div{gap:clamp(25px,3.4vw,55px)}
+.lab-site .ways h3{letter-spacing:-.04em}
+/* Internal page forms/CTA: visible affordances, no faux functionality. */
+.lab-site :is(input,select,textarea){border-radius:15px;background:#f6f8fc;border-color:#c8d0e2;transition:border-color .2s,background .2s,box-shadow .2s}
+.lab-site :is(input,select,textarea):focus{background:#fff;border-color:#0066ff;box-shadow:0 0 0 4px #0066ff13;outline:2px solid #0066ff;outline-offset:0}
+.lab-site .talk .wrap{gap:clamp(45px,7vw,120px)}
+/* Distinct color rhythm in service-detail pages. */
+.lab-site :is(.grid4,.three,.cols,.two){gap:clamp(15px,2.3vw,30px)}
+.lab-site :is(.grid4,.three)>*{transition:transform .35s var(--lab-ease)}
+@media(hover:hover){.lab-site :is(.grid4,.three)>*:hover{transform:translateY(-3px)}}
+/* Scroll reveals, progressive enhancement: no JS means full content stays visible.
+   Motion reveals apply only to downstream section elements, never to the hero. */
+.lab-site.lab-motion-ready [data-lab-reveal]{opacity:0;transform:translateY(20px);transition:opacity .75s var(--lab-ease),transform .75s var(--lab-ease)}
+.lab-site.lab-motion-ready [data-lab-reveal].lab-visible{opacity:1;transform:none}
+.lab-site.lab-motion-ready [data-lab-reveal][data-delay="1"]{transition-delay:.08s}
+.lab-site.lab-motion-ready [data-lab-reveal][data-delay="2"]{transition-delay:.16s}
+.lab-site.lab-motion-ready [data-lab-reveal][data-delay="3"]{transition-delay:.24s}
+@media(max-width:900px){
+ .lab-site .top:not(.nav){padding-block:85px}
+ .lab-site .hm{padding-block:clamp(72px,9vw,106px)}
+ .lab-site .hm-promise .hm-big{font-size:clamp(48px,8vw,80px)}
+ .lab-site .groups>div{padding:28px}
+}
+@media(max-width:690px){
+ .lab-site .top:not(.nav){padding-block:70px}
+ .lab-site .top:not(.nav) h1{font-size:clamp(38px,9.5vw,58px)}
+ .lab-site .hm h2{font-size:clamp(34px,8.9vw,53px)}
+ .lab-site .hm-rail article{min-height:390px;padding:28px}
+ .lab-site .hm-promise .hm-big{font-size:clamp(40px,12vw,65px)}
+ .lab-site .groups>div{border-radius:22px;padding:24px}
+ .lab-site .duo{gap:12px}
+ .lab-site .hm-hotels{gap:30px}
+}
+@media(prefers-reduced-motion:reduce){
+ .lab-site.lab-motion-ready [data-lab-reveal]{opacity:1!important;transform:none!important;transition:none!important}
+ .lab-site :is(.hm-rail article,.groups>div,.duo>div,.rows li,.btn){transition:none!important}
+}
