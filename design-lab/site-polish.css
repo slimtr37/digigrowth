@@ -8,8 +8,8 @@
 .lab-site :is(.pad,.what,.how,.same,.ask,.end,.gain,.ways,.faq,.team,.said,.lead,.client,.work,.air,.talk,.more,.seven,.assess,.next){padding-block:var(--lab-space)}
 .lab-site :is(.pad,.what,.how,.same,.ask,.end,.gain,.ways,.faq,.team,.said,.lead,.client,.work,.air,.talk,.more,.seven,.assess,.next) :is(h2,h3){letter-spacing:-.046em;text-wrap:balance}
 [lang="ar"] .lab-site :is(.pad,.what,.how,.same,.ask,.end,.gain,.ways,.faq,.team,.said,.lead,.client,.work,.air,.talk,.more,.seven,.assess,.next) :is(h2,h3){letter-spacing:0}
-.lab-site .btn{font-weight:650;min-height:48px;transition:background .25s var(--lab-ease),border-color .25s var(--lab-ease),transform .3s var(--lab-ease),box-shadow .3s var(--lab-ease)}
-.lab-site .btn:hover{transform:translateY(-2px);box-shadow:0 10px 26px #0066ff22}
+.lab-site main > :not(.gh) .btn{font-weight:650;min-height:48px;transition:background .25s var(--lab-ease),border-color .25s var(--lab-ease),transform .3s var(--lab-ease),box-shadow .3s var(--lab-ease)}
+.lab-site main > :not(.gh) .btn:hover{transform:translateY(-2px);box-shadow:0 10px 26px #0066ff22}
 .lab-site :is(a,button,summary){-webkit-tap-highlight-color:transparent}
 .lab-site :is(.hm,.pad,.what,.how,.same,.ask,.end,.gain,.ways,.faq,.team,.said,.lead,.client,.work,.air,.talk) :is(p,li){text-wrap:pretty}
 .lab-site .top:not(.nav){position:relative;overflow:hidden;padding-block:clamp(88px,10.5vw,157px);isolation:isolate}
@@ -100,5 +100,5 @@
 }
 @media(prefers-reduced-motion:reduce){
  .lab-site.lab-motion-ready [data-lab-reveal]{opacity:1!important;transform:none!important;transition:none!important}
- .lab-site :is(.hm-rail article,.groups>div,.duo>div,.rows li,.btn){transition:none!important}
+ .lab-site :is(.hm-rail article,.groups>div,.duo>div,.rows li){transition:none!important}
 }
