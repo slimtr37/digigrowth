@@ -31,7 +31,8 @@ a{color:inherit}button{font:inherit}.skip{position:absolute;top:8px;left:-999px;
 .sequence.backdrop .full-logo{filter:none}
 .sequence.backdrop .mark-trace{opacity:0}
 .intro-note{position:absolute;bottom:34px;font-size:11px;color:#7983a2;letter-spacing:.065em;text-align:center;padding:0 20px}
-.hero-copy{position:relative;text-align:center;width:min(100%,1030px);opacity:0;transform:translateY(26px);pointer-events:none;transition:opacity .95s .18s ease,transform .95s .18s cubic-bezier(.16,1,.3,1)}
+.hero-copy{position:relative;text-align:center;width:min(100%,1030px);opacity:1;transform:none;pointer-events:auto;transition:opacity .95s .18s ease,transform .95s .18s cubic-bezier(.16,1,.3,1)}
+.motion-running .hero-copy:not(.visible){opacity:0;transform:translateY(26px);pointer-events:none}
 .hero-copy.visible{opacity:1;transform:translateY(0);pointer-events:auto}
 .eyebrow{color:#56648d;font-size:11px;font-weight:750;letter-spacing:.18em;text-transform:uppercase;display:block;margin-bottom:22px}
 h1{font-size:clamp(44px,6.6vw,91px);line-height:1.04;letter-spacing:-.06em;font-weight:700;max-width:13.5em;margin:0 auto}
@@ -169,7 +170,7 @@ footer{padding:24px;text-align:center;font-size:12px;color:#697690;border-top:1p
     else caption.textContent='The path comes together';
     if(v>=3.4)sequence.classList.add('assembled');
     if(v>=4.22)sequence.classList.add('backdrop');
-    if(v>=4.48){copy.classList.add('visible');document.getElementById('intro-note').style.opacity='0';}
+    if(v>=4.48){copy.classList.add('visible');copy.inert=false;document.getElementById('intro-note').style.opacity='0';}
   }
   function finish() {
     cancelAnimationFrame(frame);
@@ -177,6 +178,7 @@ footer{padding:24px;text-align:center;font-size:12px;color:#697690;border-top:1p
     everyStroke.forEach(p=>showPath(p,1));
     sequence.classList.add('assembled','backdrop');
     copy.classList.add('visible');
+    copy.inert=false;
     caption.style.opacity='0';
     dot.style.opacity='0';
     document.getElementById('intro-note').style.opacity='0';
@@ -189,6 +191,8 @@ footer{padding:24px;text-align:center;font-size:12px;color:#697690;border-top:1p
     else completed=true;
   }
   function replay(){
+    document.body.classList.add('motion-running');
+    copy.inert=!reduce.matches;
     cancelAnimationFrame(frame);frame=0;startTime=0;completed=false;
     sequence.classList.remove('assembled','backdrop');
     copy.classList.remove('visible');
