@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta name="robots" content="noindex,nofollow">
+<title>Digi Growth — Signature Flow logo animation preview</title>
+<style>
+@font-face{font-family:Alexandria;src:url("../assets/fonts/alexandria-latin.woff2") format("woff2");font-display:swap}
+:root{--navy:#0B1545;--yellow:#FFC700;--coral:#FF4D5E;--purple:#B03BE8;--blue:#0066FF;--mint:#12D6A0}
+*{box-sizing:border-box}
+html{background:#fff}
+body{margin:0;color:var(--navy);font:400 16px/1.6 Alexandria,Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+.skip{position:absolute;left:-999px;top:10px}.skip:focus{left:12px;background:white;z-index:2}
+.preview-top{display:flex;justify-content:space-between;align-items:center;padding:19px clamp(20px,5vw,60px);border-bottom:1px solid #e8eaf2}
+.preview-top img{width:145px;height:auto}
+.preview-top span{font-size:11px;letter-spacing:.14em;font-weight:700;color:#697391}
+main{min-height:calc(100svh - 112px);display:grid;place-items:center;padding:52px 24px 72px;background:radial-gradient(ellipse 70% 48% at 50% 41%,#f3f5fd 0%,#fff 82%)}
+.hero{width:min(100%,1090px);text-align:center}
+.eyebrow{display:block;color:#65708b;font-size:11px;text-transform:uppercase;letter-spacing:.17em;font-weight:750;margin-bottom:24px}
+h1{font-size:clamp(34px,5vw,67px);letter-spacing:-.055em;line-height:1.09;margin:0 auto 22px;max-width:14em;font-weight:700}
+h1 em{font-style:normal;background:linear-gradient(100deg,#ff597b,#9038dd,#0066ff);color:transparent;background-clip:text;-webkit-background-clip:text}
+.intro{max-width:51em;margin:0 auto;color:#59637e;font-size:clamp(15px,1.7vw,19px)}
+.stage{width:min(100%,950px);min-height:245px;display:grid;place-items:center;position:relative;margin:15px auto 0;padding:28px 0}
+.signature{width:100%;height:auto;display:block;overflow:visible}
+.signature .path{fill:none;stroke-width:34;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:var(--length,400);stroke-dashoffset:var(--length,400)}
+.signature .navy-path{stroke:#0B1545}
+.signature .accent-one{stroke:url(#ga-preview)}
+.signature .accent-two{stroke:url(#gb-preview);stroke-linecap:butt}
+.signature .accent-three{stroke:url(#gc-preview)}
+.signature .mark-dot{fill:#12D6A0;transform-box:fill-box;transform-origin:center;transform:scale(0);opacity:0}
+.signature .original-final{opacity:0}
+.signature .sheen{opacity:0;pointer-events:none}
+.signature.is-playing .navy-path{animation:drawStroke .98s .2s cubic-bezier(.45,0,.15,1) forwards}
+.signature.is-playing .accent-one{animation:drawStroke .82s 1.02s cubic-bezier(.43,0,.15,1) forwards}
+.signature.is-playing .accent-two{animation:drawStroke .8s 1.43s cubic-bezier(.43,0,.15,1) forwards}
+.signature.is-playing .accent-three{animation:drawStroke .72s 1.92s cubic-bezier(.43,0,.15,1) forwards}
+.signature.is-playing .mark-dot{animation:dotArrive .62s 2.37s cubic-bezier(.16,1,.3,1) forwards}
+.signature.is-playing .original-final{animation:fullLogoReveal .85s 2.6s ease-out forwards}
+.signature.is-playing .draw-group{animation:removePaths .4s 2.7s ease-out forwards}
+.signature.is-playing .sheen{animation:sheen .9s 2.55s ease-in-out}
+@keyframes drawStroke{to{stroke-dashoffset:0}}
+@keyframes dotArrive{0%{opacity:0;transform:translateY(-12px) scale(0)}65%{opacity:1;transform:translateY(2px) scale(1.08)}100%{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes fullLogoReveal{to{opacity:1}}
+@keyframes removePaths{to{opacity:0}}
+@keyframes sheen{0%,100%{opacity:0}40%{opacity:.28}70%{opacity:.12}}
+.actions{display:flex;align-items:center;justify-content:center;gap:13px;flex-wrap:wrap;margin-top:6px}
+button,.site-link{font:650 14px/1.2 Alexandria,system-ui,sans-serif;border-radius:100px;padding:15px 24px;min-height:48px;display:inline-flex;justify-content:center;align-items:center;cursor:pointer;text-decoration:none}
+button{color:white;background:#0066FF;border:2px solid #0066FF;transition:transform .2s,background .2s}
+button:hover{background:#0055d4;transform:translateY(-2px)}
+.site-link{background:white;border:2px solid #e0e4f0;color:var(--navy)}
+.site-link:hover{border-color:#0066FF}
+.note{font-size:12px;color:#67718e;margin:24px auto 0;max-width:55em}
+.meta{display:flex;justify-content:center;gap:11px;align-items:center;margin-bottom:12px}
+.meta i{width:7px;height:7px;border-radius:50%;display:block}
+footer{text-align:center;padding:18px;color:#66728e;font-size:12px;border-top:1px solid #edf0f5}
+:focus-visible{outline:3px solid #0066ff;outline-offset:5px}
+@media(max-width:680px){
+.preview-top{padding:17px 20px}.preview-top img{width:130px}
+main{padding:58px 18px}
+.stage{padding:9px 0;min-height:150px;margin:23px auto}
+h1{font-size:clamp(32px,9vw,47px)}
+.intro{font-size:15px}
+.signature{width:112%;max-width:none;margin-left:-6%}
+.actions{flex-direction:column}
+.actions>*{width:min(100%,310px)}
+}
+@media(prefers-reduced-motion:reduce){
+.signature .draw-group,.signature .sheen{display:none!important}
+.signature .original-final{opacity:1!important;animation:none!important}
+.signature.is-playing *{animation:none!important}
+button{transition:none}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+<header class="preview-top"><img src="../assets/logo/logo.svg" alt="Digi Growth"><span>ANIMATION CONCEPT / A</span></header>
+<main id="content">
+<section class="hero" aria-labelledby="hero-title">
+<span class="eyebrow">Digital business consulting &amp; execution</span>
+<h1 id="hero-title">Your business is unique. <em>Your strategy should be too.</em></h1>
+<p class="intro">Senior expertise in research, strategy, communication, technology and execution—brought together around the business you actually run.</p>
+<div class="stage">
+<!-- Geometries, colors and gradients are copied unchanged from assets/logo/mark.svg;
+     the original full asset is then revealed as a single image. -->
+<svg id="animated-logo" class="signature" viewBox="24 26 1011 254" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Digi Growth logo: navy lettering, multicolored flowing d-g mark, and green dot">
+<defs>
+<linearGradient id="ga-preview" gradientUnits="userSpaceOnUse" x1="48" y1="180" x2="152" y2="180"><stop offset=".14" stop-color="#FFC700"/><stop offset=".82" stop-color="#FF4D5E"/></linearGradient>
+<linearGradient id="gb-preview" gradientUnits="userSpaceOnUse" x1="152" y1="120" x2="256" y2="120"><stop offset=".18" stop-color="#FF4D5E"/><stop offset=".5" stop-color="#B03BE8"/><stop offset=".82" stop-color="#0066FF"/></linearGradient>
+<linearGradient id="gc-preview" gradientUnits="userSpaceOnUse" x1="256" y1="190" x2="166" y2="250"><stop offset=".2" stop-color="#0066FF"/><stop offset="1" stop-color="#12D6A0"/></linearGradient>
+<linearGradient id="logoSheen" x1="0" x2="1"><stop stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".85"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+</defs>
+<g class="draw-group" fill="none" stroke-width="34" stroke-linecap="round">
+<path class="path navy-path" d="M48 150a52 52 0 0 1 104 0V50"/>
+<path class="path navy-path" d="M152 150a52 52 0 0 0 104 0"/>
+<path class="path accent-one" d="M48 150a52 52 0 0 0 104 0"/>
+<path class="path accent-two" d="M152 151v-1a52 52 0 0 1 104 0v1"/>
+<path class="path accent-three" d="M256 150v54a52 52 0 0 1-97 26"/>
+<circle class="mark-dot" cx="256" cy="56" r="19"/>
+</g>
+<image class="original-final" href="../assets/logo/logo.svg" x="24" y="26" width="1011" height="254" preserveAspectRatio="xMidYMid meet"/>
+<path class="sheen" d="M320 98V208" stroke="url(#logoSheen)" stroke-width="8"/>
+</svg>
+</div>
+<div class="meta" aria-hidden="true"><i style="background:#FFC700"></i><i style="background:#FF4D5E"></i><i style="background:#B03BE8"></i><i style="background:#0066FF"></i><i style="background:#12D6A0"></i></div>
+<div class="actions"><button id="replay" type="button" aria-label="Replay the Digi Growth logo animation">↻ &nbsp; Replay animation</button><a class="site-link" href="../index.html">Existing homepage ↗</a></div>
+<p class="note">Isolated design preview · Original vector logo and original colors · ~3.5-second single-run animation · No continuous movement, no audio, no external dependencies.</p>
+</section>
+</main>
+<footer>Signature Flow — design prototype only. The live Digi Growth homepage remains unchanged.</footer>
+<script>
+(() => {
+  const logo = document.getElementById('animated-logo');
+  const replay = document.getElementById('replay');
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+  // Use true path lengths so the draw finishes precisely at the existing SVG endpoints.
+  for (const path of logo.querySelectorAll('path.path')) {
+    const length = path.getTotalLength();
+    path.style.setProperty('--length', String(Math.ceil(length + 3)));
+  }
+  function start() {
+    if (reduce.matches) return;
+    logo.classList.remove('is-playing');
+    // Restart the CSS timeline reliably on repeated button clicks.
+    void logo.getBoundingClientRect().width;
+    logo.classList.add('is-playing');
+  }
+  if (!reduce.matches) start();
+  replay.addEventListener('click', start);
+  reduce.addEventListener?.('change', event => {
+    if (event.matches) logo.classList.remove('is-playing');
+    else start();
+  });
+})();
+</script>
+</body></html>
