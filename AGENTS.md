@@ -4,11 +4,16 @@ This repository is the independent, multidisciplinary Digi Growth website. The `
 
 ## Safety and release
 1. Never modify `main` or publish a preview without clear owner approval.
-2. Keep all prototypes inside `design-lab/`; source and production pages stay untouched until a reviewed change is explicitly approved.
+2. Keep shared experimental CSS/JS in `design-lab/`; the copied branch may load them on its pages, but keep `main` and the live website untouched until approval.
 3. Before touching a source file, inspect its current version, preserve existing links, Arabic content, assets, SEO and accessibility.
-4. Produce a **working preview that opens as a standalone HTML file**, ideally inline SVG/CSS/JS, and a clear review checklist. No third-party HTML-preview service as the sole preview option.
+4. Provide a reviewable **full website copy** with all relative links and assets intact, plus a download option and clear checklist. Never rely on a third-party preview service as the only inspection path.
 5. Do not claim cross-browser testing unless a browser was actually used; report what was source-checked separately.
 6. Do not invent client work, impact metrics, case studies or credentials.
+
+## Current project scope — sections and pages
+- The owner has expressly requested redesign **below the existing homepage hero**. Do not modify the homepage hero's markup, CSS or JavaScript, or add a new hero animation in this lab.
+- Apply Apple-inspired clarity and quality to internal pages, services, process, content cards, imagery placement, responsive rhythms, navigation affordances and accessible micro-interactions.
+- If any scoped global styles might affect the hero, narrow their selectors to downstream elements.
 
 ## Identity and storytelling
 - Slogan: **Be found. Be trusted. Grow.**
