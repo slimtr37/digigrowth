@@ -1,31 +1,44 @@
-# Digi Growth Design Lab
+# Digi Growth — Full Website Design Lab
 
-This folder is our **separate working copy / experimentation area**, stored in the independent `digigrowth-design-lab` Git branch. It does not publish to the production website.
+**This Git branch is a full copy of the public project. The live website on `main` is unchanged.**
 
-## First interactive study
-Open [Growth Leads — Hero Motion Studio](./growth-leads/index.html).
+## What this experiment actually updates
 
-Two sequence timings can be compared:
-- **Cinematic · 5.5s**: shows the complete story for an intentional design review.
-- **Quick · 2.8s**: more appropriate for a practical website introduction.
+Unlike the earlier logo/hero-only experiment, the **design lab now changes downstream sections and internal pages** across all 38 English/Arabic HTML pages. The existing homepage hero markup, hero-specific CSS and hero animation scripts are **not edited**.
 
-The green growth dot leads the exact logo path, activating the real brand colors in sequence. The original full vector logo resolves; then it fades into the background while the headline, body copy and CTAs appear. Use **Replay** or **Skip to hero**.
+The common styles live in:
 
-### Open on your computer
-Download `growth-leads/index.html` from GitHub using the **Download raw file** menu, then open it in Chrome, Safari or Edge. The core animation, full vector wordmark and CSS/JS are embedded in the HTML; no build or server is required. If opened outside the project, links to other site pages and the optional custom font may not resolve.
+- `design-lab/site-polish.css` — premium editorial hierarchy, adaptive spacing, section surfaces, refined cards, legible typography and subtle interactive states.
+- `design-lab/site-polish.js` — progressive, IntersectionObserver-based downstream section reveals, with reduced-motion fallback. Not applied to the hero.
+- Every existing HTML page adds the shared lab CSS and JS using an appropriate relative path. Page content, links, logo assets, navigation structure, forms and original headings remain unchanged.
 
-### What remains untouched
-- All production HTML files and CSS/JavaScript in root and service directories.
-- Existing logo assets and Arabic pages.
-- The `main` branch and the existing live GitHub Pages website.
+## Inspect the copy
 
-### Reference documentation
-- [Project-wide instructions](../AGENTS.md)
+GitHub branch: https://github.com/slimtr37/digigrowth/tree/digigrowth-design-lab
+
+To preview the site reliably, download the full branch ZIP from GitHub, unzip it, and open `index.html` or any internal page in a modern browser. The correct relative paths to styles and assets are included. A preview hosted through an external raw-file service is not guaranteed to load.
+
+Review pages representing different content structures:
+
+1. `index.html` — **hero unchanged**, redesigned sections below it.
+2. `expertise/index.html` — specialty groups and navigation.
+3. `our-approach/index.html` — ten-step methodology.
+4. `our-collective/index.html` — editorial sections and expertise.
+5. `industries/index.html` — industry layouts.
+6. `contact/index.html` — clearer form visual states; contact behavior is unchanged.
+7. `ar/index.html` and `ar/expertise/index.html` — RTL and Arabic fonts/layout.
+
+## Design source material and standards
+
 - [Brand principles](../design-system/brand-principles.md)
 - [Motion language](../design-system/motion-language.md)
-- [Apple reference research](../design-system/apple-design-references.md)
-- [Animation storyboards](../design-system/animation-storyboards.md)
-- [Design QA checklist](../design-system/quality-checklist.md)
+- [Apple design research](../design-system/apple-design-references.md)
+- [Accessibility, responsive and performance QA](../design-system/quality-checklist.md)
 
-### Next integration gate
-Review the cinematic and quick variants, test real browsers and mobile devices, and choose the desired speed and messaging. Only then, with explicit approval, prepare an integration proposal. No automatic merge/publish.
+Apple-inspired principles being **adapted**: clear hierarchy, adaptable layout, continuity between states, accessibility, restrained purposeful motion. No Apple code, assets or UI are copied.
+
+## Status and release boundary
+
+Source checks confirmed that page content and hero markup are unchanged except for a `lab-site` body class and the new CSS/script references. A browser-based visual QA has not yet been completed. **Nothing is published or merged to `main`.**
+
+The previous isolated growth-led hero study is not part of this section-focused lab branch. It remains separately archived in its earlier draft branch/PR and is not the subject of this experiment.
