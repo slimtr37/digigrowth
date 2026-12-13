@@ -39,7 +39,7 @@ Every service card answers: what problem it addresses, what the work includes, a
 
 ### Business examples
 
-These are hypothetical, clearly labelled demonstrations—not Digi Growth client results.
+These are hypothetical, clearly labelled demonstrations—not Digi Growth client results. A separate founder/investor pathway introduces market validation and investment assessment.
 
 - **Bakery/café:** local discovery, accurate listings, product visuals, reviews and repeat visits. Output: local discovery action plan.
 - **Shoe shop:** product information, size availability, returns, checkout and retention. Output: product-to-purchase friction map and experiment plan.
