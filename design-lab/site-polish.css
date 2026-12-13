@@ -165,3 +165,26 @@
 /* Contact pages have a split talk section rather than a top page banner. */
 .lab-site main .talk .wrap>div>img.dg-service-icon{width:84px;height:84px;margin-bottom:22px}
 @media(max-width:700px){.lab-site .hm-group>img.dg-static-icon{width:84px;height:84px}}
+
+/* Supply-side launch: show the founder is assembling a curated specialist network.
+   Avoid suggesting an existing large team, verified portfolio or guaranteed opportunities. */
+.lab-site .dg-specialist-invite{background:#f2f7ff;color:#0b1545;padding:clamp(62px,8vw,105px) 0;border-block:1px solid #e0e9f8}
+.lab-site .dg-specialist-invite-inner{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(275px,.8fr);align-items:center;gap:clamp(22px,6vw,90px)}
+.lab-site .dg-specialist-eyebrow{color:#4267ac;font-size:11px;font-weight:800;letter-spacing:.12em;margin:0 0 15px}
+html[lang=ar] .lab-site .dg-specialist-eyebrow{letter-spacing:0}
+.lab-site .dg-specialist-invite h2{font-size:clamp(31px,3.8vw,53px);letter-spacing:-.045em;line-height:1.2;margin:0 0 18px;max-width:15em}
+html[lang=ar] .lab-site .dg-specialist-invite h2{letter-spacing:0;line-height:1.36}
+.lab-site .dg-specialist-invite p:not(.dg-specialist-eyebrow){font-size:clamp(15px,1.4vw,18px);line-height:1.77;color:#566985;max-width:38em;margin:0}
+.lab-site .dg-specialist-actions{display:flex;flex-direction:column;align-items:stretch;gap:15px}
+.lab-site .dg-specialist-primary{display:flex;align-items:center;justify-content:space-between;gap:18px;background:#0066ff;color:white;padding:17px 25px;border-radius:100px;font-size:15px;text-decoration:none;font-weight:750;min-height:62px;transition:background .2s,transform .2s;box-shadow:0 13px 30px #0066ff23}
+.lab-site .dg-specialist-primary:hover{background:#0050d2;color:white;text-decoration:none;transform:translateY(-2px)}
+.lab-site .dg-specialist-primary span{font-size:24px}
+.lab-site .dg-specialist-actions>span{font-size:11px;text-align:center;color:#72819d;line-height:1.65}
+.lab-site .dg-specialist-other{color:#17346b;text-decoration:underline;text-underline-offset:4px;text-align:center;font-weight:650;font-size:13px}
+.lab-site .dg-collective-join{background:#f3f7ff;border:1px solid #e2eaf7;border-radius:25px;margin-block:40px 75px;padding:clamp(25px,4vw,50px);display:flex;gap:35px;align-items:center;justify-content:space-between}
+.lab-site .dg-collective-join h2{font-size:clamp(25px,2.8vw,40px);margin:0 0 12px;color:#0b1545}
+.lab-site .dg-collective-join p{color:#556985;line-height:1.7;margin:0;max-width:45em}
+.lab-site .dg-collective-join a{background:#0066ff;color:white;text-decoration:none;padding:16px 23px;border-radius:100px;white-space:nowrap;font-size:14px;font-weight:700}
+.lab-site .dg-collective-join a:hover{color:white;background:#0050d2}
+@media(max-width:840px){.lab-site .dg-specialist-invite-inner{grid-template-columns:1fr}.lab-site .dg-specialist-actions{max-width:470px}.lab-site .dg-collective-join{flex-direction:column;align-items:flex-start}.lab-site .dg-collective-join a{white-space:normal}}
+@media(prefers-reduced-motion:reduce){.lab-site .dg-specialist-primary{transition:none!important}.lab-site .dg-specialist-primary:hover{transform:none}}
