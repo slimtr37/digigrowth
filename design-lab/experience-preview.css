@@ -144,3 +144,16 @@ img,svg{max-width:100%;display:block}
 .dgx-path-rail:before{content:"";position:absolute;inset-inline:0;top:50%;height:2px;background:#35466b}
 .dgx-path-rail span{width:11px;height:11px;border-radius:50%;background:var(--dgx-green);border:3px solid var(--dgx-navy);box-shadow:0 0 0 1px var(--dgx-green);z-index:1;justify-self:center}
 @media(max-width:700px){.dgx-path-rail{display:none}.dgx-path-grid{padding-inline-start:0}.dgx-path-grid[dir=rtl]{padding-inline-end:0}}
+
+/* Additional contrast and keyboard affordance refinements. */
+.dgx-section--navy .dgx-kicker{color:#a8f0d9}
+a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var(--dgx-blue);outline-offset:4px}
+.dgx-tool-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.dgx-tool{padding:26px;border:1px solid var(--dgx-line);border-radius:17px;background:#fff}
+.dgx-tool small{display:block;color:#087d66;font-size:10px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;margin-bottom:12px}
+[dir=rtl] .dgx-tool small{letter-spacing:0}
+.dgx-tool h3{margin:0 0 10px;color:var(--dgx-navy);font-size:19px}
+.dgx-tool p{margin:0;color:#56697b;font-size:13px;line-height:1.85}
+.dgx-tool-tags{display:flex;flex-wrap:wrap;gap:7px;margin-top:16px}
+.dgx-tool-tags span{padding:6px 9px;border-radius:7px;background:#f1f6f3;color:#40566a;font-size:10px;font-weight:650}
+@media(max-width:900px){.dgx-tool-grid{grid-template-columns:1fr}}
