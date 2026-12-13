@@ -41,3 +41,19 @@
 @media(max-width:850px){.dg-simple-head{grid-template-columns:1fr;gap:23px}.dg-simple-context small{width:100%;margin-inline-start:0}.dg-simple-footer{flex-direction:column;align-items:flex-start}.dg-simple-cta{align-self:flex-start}}
 @media(max-width:650px){.dg-simple-cards{grid-template-columns:1fr}.dg-simple-card{min-height:0;padding:27px 24px}.dg-simple-card+.dg-simple-card{border-inline-start:0;border-top:1px solid #e8edf5}.dg-simple-card-top{margin-bottom:20px}.dg-simple-card>p{margin-bottom:25px}.dg-simple h2{font-size:clamp(38px,9.3vw,56px)}.dg-simple-context{padding:22px 24px}.dg-simple-demo{border-radius:22px}.dg-simple-footer{margin-top:31px}}
 @media(prefers-reduced-motion:reduce){.dg-simple *{transition:none!important}}
+
+/* Primary conversion hook directly AFTER existing hero/brand promise. */
+.lab-site .dg-lead-hook{padding:clamp(43px,6vw,79px) 0;background:#eff5ff;color:#0B1545;border-bottom:1px solid #dde7f7}
+.lab-site .dg-lead-hook-inner{display:grid;grid-template-columns:1.2fr .75fr;align-items:center;gap:clamp(28px,5vw,80px)}
+.lab-site .dg-lead-hook .dg-lead-kicker{display:flex;align-items:center;gap:10px;font-size:11px;font-weight:750;letter-spacing:.13em;color:#4c638b;margin:0 0 15px}
+.lab-site .dg-lead-hook .dg-lead-kicker span{display:inline-block;width:9px;height:9px;background:#12D6A0;border-radius:50%}
+.lab-site .dg-lead-hook h2{font-size:clamp(31px,3.5vw,52px);line-height:1.17;letter-spacing:-.05em;max-width:15em;margin:0 0 17px;font-weight:700}
+.lab-site .dg-lead-hook p:not(.dg-lead-kicker){font-size:clamp(15px,1.35vw,18px);line-height:1.68;color:#536786;max-width:40em;margin:0}
+.lab-site .dg-lead-hook-actions{display:flex;flex-direction:column;align-items:stretch;gap:14px}
+.lab-site .dg-lead-hook-primary{display:flex;align-items:center;justify-content:space-between;gap:14px;min-height:62px;border-radius:100px;background:#0066FF;color:white;padding:17px 25px;text-decoration:none;font-size:15px;font-weight:700;transition:transform .2s,background .2s;box-shadow:0 12px 26px #0066ff1c}
+.lab-site .dg-lead-hook-primary:hover{background:#0054d5;color:#fff;transform:translateY(-2px);text-decoration:none}
+.lab-site .dg-lead-hook-primary span{font-size:24px}
+.lab-site .dg-lead-hook-secondary{text-align:center;text-decoration:underline;text-underline-offset:3px;color:#0B1545;font-size:14px;font-weight:650}
+.lab-site .dg-lead-hook-actions small{color:#71819f;line-height:1.55;text-align:center;font-size:11px}
+@media(max-width:840px){.lab-site .dg-lead-hook-inner{grid-template-columns:1fr}.lab-site .dg-lead-hook h2{max-width:20em}.lab-site .dg-lead-hook-actions{max-width:490px}}
+@media(prefers-reduced-motion:reduce){.lab-site .dg-lead-hook-primary{transition:none!important;transform:none!important}}
