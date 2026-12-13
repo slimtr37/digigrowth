@@ -158,3 +158,8 @@ body.dg-home-v3{--dg-navy:#0B1545;--dg-green:#12D6A0;--dg-yellow:#FFC700;--dg-co
 .dg-home-v3 .dgv3-service h4 a{color:inherit;text-decoration:none;text-decoration-color:#12d6a0;text-underline-offset:3px}
 .dg-home-v3 .dgv3-service h4 a:hover{text-decoration:underline;text-decoration-thickness:2px}
 .dg-home-v3 .dgv3-service h4 a:focus-visible{outline:2px solid #0a8a72;outline-offset:3px;border-radius:3px}
+
+.dg-home-v3 .dgv3-process:before{content:"";position:absolute;top:39px;inset-inline:5%;height:2px;background:linear-gradient(90deg,#ffc700 0%,#ff4d5e 34%,#b03be8 62%,#0066ff 82%,#12d6a0 100%);z-index:0;opacity:.75}
+.dg-home-v3 .dgv3-step{z-index:1}
+[dir=rtl].dg-home-v3 .dgv3-process:before{background:linear-gradient(270deg,#ffc700 0%,#ff4d5e 34%,#b03be8 62%,#0066ff 82%,#12d6a0 100%)}
+@media(max-width:620px){.dg-home-v3 .dgv3-process:before{display:none}}
