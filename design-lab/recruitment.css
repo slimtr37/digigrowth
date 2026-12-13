@@ -1,0 +1,48 @@
+/* Candidate recruitment: launch-stage presentation only. Preserves original hero and brand. */
+.dg-recruit-page{background:#f8faff;color:#0b1545}
+.dg-recruit-page main{overflow:hidden}
+.dg-recruit-page .dg-recruit-hero{background:radial-gradient(circle at 94% 20%,#e4e5ff 0,transparent 36%),#f4f7ff;padding:clamp(68px,9vw,132px) 0 clamp(48px,7vw,100px);border-bottom:1px solid #e2eaf7}
+.dg-recruit-page .dg-recruit-hero-inner{display:grid;grid-template-columns:minmax(0,1.18fr) minmax(0,.82fr);align-items:center;gap:clamp(24px,6vw,95px)}
+.dg-recruit-page .dg-recruit-kicker{font-size:12px;font-weight:750;letter-spacing:.11em;color:#4d67ad;text-transform:uppercase;margin:0 0 15px}
+.dg-recruit-page[dir=rtl] .dg-recruit-kicker{letter-spacing:0}
+.dg-recruit-page h1{font-size:clamp(41px,5.5vw,75px);line-height:1.13;letter-spacing:-.053em;margin:0 0 24px;max-width:15em}
+.dg-recruit-page[dir=rtl] h1{letter-spacing:0;line-height:1.35}
+.dg-recruit-page .dg-recruit-hero p:not(.dg-recruit-kicker){color:#566782;font-size:clamp(16px,1.55vw,19px);line-height:1.8;max-width:620px;margin:0 0 28px}
+.dg-recruit-page .dg-recruit-cta{display:inline-flex;align-items:center;justify-content:center;gap:15px;background:#0066ff;color:white;border:0;border-radius:99px;min-height:53px;padding:13px 26px;font-weight:700;text-decoration:none;font-family:inherit;font-size:14px;cursor:pointer}
+.dg-recruit-page .dg-recruit-cta:hover{background:#0051d2;color:white;text-decoration:none}
+.dg-recruit-page .dg-recruit-note{font-size:12px;color:#687a98;margin-top:16px;line-height:1.65}
+.dg-recruit-page .dg-recruit-shape{background:#0b1545;border-radius:32px;padding:clamp(25px,4vw,43px);color:white;box-shadow:0 30px 80px #0b15452b}
+.dg-recruit-page .dg-recruit-shape strong{font-size:clamp(22px,2.7vw,35px);font-weight:700;line-height:1.26;letter-spacing:-.04em;display:block}
+.dg-recruit-page[dir=rtl] .dg-recruit-shape strong{letter-spacing:0}
+.dg-recruit-page .dg-recruit-shape .caps{font-size:11px;letter-spacing:.12em;color:#86edc9;display:block;margin-bottom:21px}
+.dg-recruit-page .dg-recruit-shape .stage{display:flex;gap:13px;align-items:center;border-top:1px solid #ffffff35;margin-top:20px;padding-top:20px;color:#d8e1f7;font-size:14px}
+.dg-recruit-page .dg-recruit-shape .stage span:first-child{background:#ffffff18;border-radius:50%;display:grid;place-items:center;height:36px;width:36px;flex:none;font-size:12px;color:#12d6a0;font-weight:700}
+.dg-recruit-page .dg-recruit-section{padding:clamp(65px,8vw,110px) 0}
+.dg-recruit-page .dg-recruit-head{max-width:760px;margin-bottom:35px}
+.dg-recruit-page h2{font-size:clamp(29px,3.7vw,47px);letter-spacing:-.048em;line-height:1.2;margin:0 0 16px}
+.dg-recruit-page[dir=rtl] h2{letter-spacing:0}
+.dg-recruit-page .dg-recruit-head p,.dg-recruit-page .dg-recruit-panel p{color:#5c6b85;font-size:15px;line-height:1.85}
+.dg-recruit-page .dg-recruit-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.dg-recruit-page .dg-recruit-card{background:white;border:1px solid #e0e7f2;border-radius:20px;padding:27px;box-shadow:0 14px 44px #15285808}
+.dg-recruit-page .dg-recruit-card b{display:block;font-size:17px;margin-bottom:10px;line-height:1.45}
+.dg-recruit-page .dg-recruit-card p{color:#5c6b84;line-height:1.7;font-size:13px;margin:0}
+.dg-recruit-page .dg-recruit-card .num{font-size:13px;color:#0066ff;font-weight:800;display:block;margin-bottom:13px}
+.dg-recruit-page .dg-recruit-panel{background:white;border:1px solid #dfe6f2;box-shadow:0 22px 68px #10244c0c;border-radius:30px;padding:clamp(24px,4.4vw,55px)}
+.dg-recruit-page .dg-recruit-form{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.dg-recruit-page .dg-recruit-form label{display:grid;gap:8px;font-size:13px;font-weight:700;color:#1a2b56;line-height:1.5}
+.dg-recruit-page .dg-recruit-form label.full,.dg-recruit-page .dg-recruit-form .full{grid-column:1/-1}
+.dg-recruit-page .dg-recruit-form input,.dg-recruit-page .dg-recruit-form select,.dg-recruit-page .dg-recruit-form textarea{font-family:inherit;font-size:14px;min-height:52px;padding:13px 14px;border:1px solid #cbd7ea;border-radius:10px;background:#fbfcff;color:#0b1545;width:100%;line-height:1.5}
+.dg-recruit-page .dg-recruit-form textarea{min-height:112px;resize:vertical}
+.dg-recruit-page .dg-recruit-form .consent{display:flex;align-items:flex-start;gap:11px;font-weight:500;color:#445676}
+.dg-recruit-page .dg-recruit-form .consent input{width:19px;min-height:19px;height:19px;flex:none;margin-top:3px}
+.dg-recruit-page .dg-recruit-form .submitrow{grid-column:1/-1;display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.dg-recruit-page .dg-recruit-form .hint{font-size:12px;color:#667792;line-height:1.65}
+.dg-recruit-page .dg-recruit-fallback{background:#edf5ff;border-radius:15px;padding:17px;margin-top:20px}
+.dg-recruit-page .dg-recruit-fallback a{font-weight:700;color:#0058d8}
+.dg-recruit-page .dg-recruit-fallback button{background:transparent;border:0;cursor:pointer;color:#0058d8;text-decoration:underline;font-family:inherit;margin-inline-start:12px}
+.dg-recruit-page .dg-recruit-tiny{color:#62728d;font-size:12px;line-height:1.7;margin-top:18px}
+.dg-recruit-page .dg-recruit-contact{padding:46px 0 76px;text-align:center}
+.dg-recruit-page .dg-recruit-contact a{font-weight:700;color:#0066ff;text-underline-offset:3px}
+.dg-recruit-page :is(a,button,input,select,textarea):focus-visible{outline:3px solid #0066ff;outline-offset:3px}
+@media(max-width:850px){.dg-recruit-page .dg-recruit-hero-inner{grid-template-columns:1fr}.dg-recruit-page .dg-recruit-shape{max-width:520px}.dg-recruit-page .dg-recruit-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:640px){.dg-recruit-page .dg-recruit-form{grid-template-columns:1fr}.dg-recruit-page .dg-recruit-grid{grid-template-columns:1fr}.dg-recruit-page .dg-recruit-panel{border-radius:20px}.dg-recruit-page .dg-recruit-shape{border-radius:20px}.dg-recruit-page h1{font-size:clamp(37px,10vw,54px)}}
