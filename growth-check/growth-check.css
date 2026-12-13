@@ -45,7 +45,7 @@ h1 em{font-style:normal;color:var(--blue)}
 .cta .arrow{font-size:22px}
 .secondary-link{display:inline-block;padding:10px 0;font-size:13px;color:#536481;text-underline-offset:4px}
 .result{display:none}
-.result.is-visible{display:block}
+.result:not([hidden]){display:block}
 .result-intro{display:flex;gap:13px;align-items:center;color:#536481;font-size:12px;font-weight:700;letter-spacing:.12em;margin-bottom:15px}
 .result-intro i{height:10px;width:10px;display:inline-block;background:#12D6A0;border-radius:50%}
 .result h2{font-size:clamp(31px,4.5vw,52px);letter-spacing:-.055em;line-height:1.12;max-width:740px;margin:0 0 20px}
