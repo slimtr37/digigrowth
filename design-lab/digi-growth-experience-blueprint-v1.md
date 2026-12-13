@@ -410,3 +410,29 @@ Do not copy Apple's logo, product imagery, SF Symbols, SF Pro assets, page code 
 ---
 
 **Decision summary:** Build a clear, human, evidence-led business journey. Let the green point guide the story. Let the four disciplines explain the expertise. Let the three outcomes explain the value. Let transparent delivery ownership earn trust. Let a simple first conversation convert interest into a real business discussion.
+
+
+---
+
+## 15. Preview QA record — 13 December 2026
+
+### Completed in a hosted browser session
+
+- English preview opened and rendered at desktop size.
+- Main stylesheet and logo assets loaded; no broken image or layout issue was reported by the browser inspection.
+- Retail and Clinic scenario tabs were selected and their corresponding panel headings changed correctly.
+- Arabic preview opened in a mobile layout.
+- Arabic document language and RTL direction were confirmed.
+- Arabic font loading was confirmed; no horizontal overflow or clipped text was reported.
+- Mobile navigation opened and closed successfully.
+- B2B scenario tab selection updated the active tab and panel.
+
+### Not yet verified
+
+- Physical iOS Safari and Android Chrome devices.
+- Full keyboard-only and screen-reader audit.
+- Automated contrast audit across every state.
+- Real-user Core Web Vitals, slow-network behavior and field performance.
+- Full contact conversion and CRM measurement; the preview links to the existing contact route and does not introduce a new backend form.
+
+The hosted browser check is a useful prototype QA pass, not a production accessibility certification or a claim of cross-browser/device testing.
